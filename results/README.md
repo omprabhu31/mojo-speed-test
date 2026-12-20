@@ -1,0 +1,19 @@
+# Apple M5 benchmark results
+
+The release contains 1,080 qualified timing records across eight measured runs and 90 Metal diagnostic records. Each benchmark variant ran ten fresh-process blocks for each of three seeds. The runs use the locked toolchain in this repository. See the [reproduction commands](../README.md) for configurations and the [k-means protocol](../experiments/kmeans/README.md) for the clustering experiment.
+
+| Run | Records | Summary | Raw trials |
+| --- | ---: | --- | --- |
+| MLP shared OpenBLAS training | 270 | [Summary](mlp-openblas-training/summary.json) | [Trials](mlp-openblas-training/trials.jsonl) |
+| MLP shared and native Metal training | 120 | [Summary](mlp-metal-training/summary.json) | [Trials](mlp-metal-training/trials.jsonl) |
+| MLP native Go and Mojo CPU scaling | 180 | [Summary](mlp-native-scaling/summary.json) | [Trials](mlp-native-scaling/trials.jsonl) |
+| MLP shared OpenBLAS inference | 90 | [Summary](mlp-openblas-inference/summary.json) | [Trials](mlp-openblas-inference/trials.jsonl) |
+| MLP shared Metal inference | 90 | [Summary](mlp-metal-inference/summary.json) | [Trials](mlp-metal-inference/trials.jsonl) |
+| MLP native single-worker comparison | 90 | [Summary](mlp-native-single-worker/summary.json) | [Trials](mlp-native-single-worker/trials.jsonl) |
+| MLP shared OpenBLAS control at the same shape | 90 | [Summary](mlp-openblas-small-control/summary.json) | [Trials](mlp-openblas-small-control/trials.jsonl) |
+| Native FP64 Lloyd k-means | 150 | [Results](kmeans-native/report.md) | [Trials](kmeans-native/trials.jsonl) |
+| Metal dense-forward and staging diagnostic | 90 | [Phase timings](metal-phase-diagnostic/summary.md) | [Trials](metal-phase-diagnostic/trials.jsonl) |
+
+Each study directory includes its original run metadata and named configuration. MLP verification files record the independent numerical checks. For k-means, each trial records the verified objective and model hash. The runs were collected from working-tree source snapshots. The recorded Git revision identifies their common base commit, and the source hashes identify the code used at collection. The later reporting option for the native MLP block floor accounts for the harness hash difference between the earlier and later MLP cohorts.
+
+Regenerate summaries and figures into your own run directories. The checked-in results are the selected completed runs and standalone diagnostic. Local pilots, generated fixtures and model binaries are excluded.

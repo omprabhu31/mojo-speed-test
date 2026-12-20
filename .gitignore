@@ -1,0 +1,7 @@
+/.study/
+/.pixi/
+/build/
+/fixtures/generated/
+/runs/
+__pycache__/
+.DS_Store

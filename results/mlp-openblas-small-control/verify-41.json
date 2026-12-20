@@ -1,0 +1,122 @@
+[
+  {
+    "language": "python",
+    "steps": 1,
+    "threads": 1,
+    "state_sha256": "7438ecdd03c130178a8bb2a9391625cae0f20357aab58f12de5fbd2c8e427788",
+    "reference_holdout": {
+      "validation_loss": 2.0571631075760504,
+      "validation_accuracy": 0.25
+    },
+    "driver_holdout": {
+      "validation_loss": 2.0571632090805356,
+      "validation_accuracy": 0.25
+    },
+    "max_abs_difference": {
+      "parameter": 4.8291155962942867e-08,
+      "gradient": 9.522462063316084e-08,
+      "adam_m": 2.2351741776893697e-09,
+      "adam_v": 1.624214629979137e-11
+    }
+  },
+  {
+    "language": "go",
+    "steps": 1,
+    "threads": 1,
+    "state_sha256": "7438ecdd03c130178a8bb2a9391625cae0f20357aab58f12de5fbd2c8e427788",
+    "reference_holdout": {
+      "validation_loss": 2.0571631075760504,
+      "validation_accuracy": 0.25
+    },
+    "driver_holdout": {
+      "validation_loss": 2.0571632090805356,
+      "validation_accuracy": 0.25
+    },
+    "max_abs_difference": {
+      "parameter": 4.8291155962942867e-08,
+      "gradient": 9.522462063316084e-08,
+      "adam_m": 2.2351741776893697e-09,
+      "adam_v": 1.624214629979137e-11
+    }
+  },
+  {
+    "language": "mojo",
+    "steps": 1,
+    "threads": 1,
+    "state_sha256": "7438ecdd03c130178a8bb2a9391625cae0f20357aab58f12de5fbd2c8e427788",
+    "reference_holdout": {
+      "validation_loss": 2.0571631075760504,
+      "validation_accuracy": 0.25
+    },
+    "driver_holdout": {
+      "validation_loss": 2.0571632090805356,
+      "validation_accuracy": 0.25
+    },
+    "max_abs_difference": {
+      "parameter": 4.8291155962942867e-08,
+      "gradient": 9.522462063316084e-08,
+      "adam_m": 2.2351741776893697e-09,
+      "adam_v": 1.624214629979137e-11
+    }
+  },
+  {
+    "language": "python",
+    "steps": 3,
+    "threads": 1,
+    "state_sha256": "4573f458d50fab617033c18787e0910cd16aa411726f32dec86300e510e82b6b",
+    "reference_holdout": {
+      "validation_loss": 2.0077502720895026,
+      "validation_accuracy": 0.25
+    },
+    "driver_holdout": {
+      "validation_loss": 2.0077503607410754,
+      "validation_accuracy": 0.25
+    },
+    "max_abs_difference": {
+      "parameter": 4.8291155962942867e-08,
+      "gradient": 1.3888634708969505e-07,
+      "adam_m": 1.1920928966180355e-08,
+      "adam_v": 1.9963532346331525e-10
+    }
+  },
+  {
+    "language": "go",
+    "steps": 3,
+    "threads": 1,
+    "state_sha256": "4573f458d50fab617033c18787e0910cd16aa411726f32dec86300e510e82b6b",
+    "reference_holdout": {
+      "validation_loss": 2.0077502720895026,
+      "validation_accuracy": 0.25
+    },
+    "driver_holdout": {
+      "validation_loss": 2.0077503607410754,
+      "validation_accuracy": 0.25
+    },
+    "max_abs_difference": {
+      "parameter": 4.8291155962942867e-08,
+      "gradient": 1.3888634708969505e-07,
+      "adam_m": 1.1920928966180355e-08,
+      "adam_v": 1.9963532346331525e-10
+    }
+  },
+  {
+    "language": "mojo",
+    "steps": 3,
+    "threads": 1,
+    "state_sha256": "4573f458d50fab617033c18787e0910cd16aa411726f32dec86300e510e82b6b",
+    "reference_holdout": {
+      "validation_loss": 2.0077502720895026,
+      "validation_accuracy": 0.25
+    },
+    "driver_holdout": {
+      "validation_loss": 2.0077503607410754,
+      "validation_accuracy": 0.25
+    },
+    "max_abs_difference": {
+      "parameter": 4.8291155962942867e-08,
+      "gradient": 1.3888634708969505e-07,
+      "adam_m": 1.1920928966180355e-08,
+      "adam_v": 1.9963532346331525e-10
+    }
+  }
+]

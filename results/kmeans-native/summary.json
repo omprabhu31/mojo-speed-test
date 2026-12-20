@@ -1,0 +1,221 @@
+{
+  "per_seed": [
+    {
+      "seed": 17,
+      "variant": "Python scalar",
+      "median_ms_per_iteration": 36.3976453125,
+      "minimum_block_ms": 2886.076042,
+      "trials": 10,
+      "speedup": 1.0,
+      "interval_95": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "seed": 17,
+      "variant": "Go scalar",
+      "median_ms_per_iteration": 0.6832619812499999,
+      "minimum_block_ms": 52.954583,
+      "trials": 10,
+      "speedup": 53.672747780597426,
+      "interval_95": [
+        51.480693247674594,
+        54.28205983634465
+      ]
+    },
+    {
+      "seed": 17,
+      "variant": "Mojo scalar",
+      "median_ms_per_iteration": 0.45039375,
+      "minimum_block_ms": 35.083,
+      "trials": 10,
+      "speedup": 80.79708701345784,
+      "interval_95": [
+        78.253766414445,
+        81.83006428301367
+      ]
+    },
+    {
+      "seed": 17,
+      "variant": "Go unrolled",
+      "median_ms_per_iteration": 0.5768591187500001,
+      "minimum_block_ms": 44.843042,
+      "trials": 10,
+      "speedup": 63.79843542778555,
+      "interval_95": [
+        62.53836349907229,
+        64.10847303832168
+      ]
+    },
+    {
+      "seed": 17,
+      "variant": "Mojo SIMD",
+      "median_ms_per_iteration": 0.19038125,
+      "minimum_block_ms": 14.803,
+      "trials": 10,
+      "speedup": 190.94864520881504,
+      "interval_95": [
+        187.91649612998145,
+        193.7445915389656
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "Python scalar",
+      "median_ms_per_iteration": 36.5100440125,
+      "minimum_block_ms": 2872.035542,
+      "trials": 10,
+      "speedup": 1.0,
+      "interval_95": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "Go scalar",
+      "median_ms_per_iteration": 0.6494765687499999,
+      "minimum_block_ms": 51.709791,
+      "trials": 10,
+      "speedup": 56.204705764123744,
+      "interval_95": [
+        55.596837196650014,
+        56.75815924422559
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "Mojo scalar",
+      "median_ms_per_iteration": 0.4565625,
+      "minimum_block_ms": 36.335,
+      "trials": 10,
+      "speedup": 79.88302152362922,
+      "interval_95": [
+        78.95413299978007,
+        80.62704494289704
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "Go unrolled",
+      "median_ms_per_iteration": 0.56079140625,
+      "minimum_block_ms": 44.543417,
+      "trials": 10,
+      "speedup": 64.97945835809193,
+      "interval_95": [
+        63.14408967957466,
+        65.640135263983
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "Mojo SIMD",
+      "median_ms_per_iteration": 0.19019375,
+      "minimum_block_ms": 15.1,
+      "trials": 10,
+      "speedup": 192.85624017068233,
+      "interval_95": [
+        190.07457927270679,
+        194.03346958007216
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "Python scalar",
+      "median_ms_per_iteration": 36.241447918750005,
+      "minimum_block_ms": 2872.504084,
+      "trials": 10,
+      "speedup": 1.0,
+      "interval_95": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "Go scalar",
+      "median_ms_per_iteration": 0.6334145875,
+      "minimum_block_ms": 50.480916,
+      "trials": 10,
+      "speedup": 56.99710538396609,
+      "interval_95": [
+        54.801216515985004,
+        57.60674675037393
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "Mojo scalar",
+      "median_ms_per_iteration": 0.45508125,
+      "minimum_block_ms": 36.291,
+      "trials": 10,
+      "speedup": 79.71757684352184,
+      "interval_95": [
+        79.15394313259799,
+        80.5769303769645
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "Go unrolled",
+      "median_ms_per_iteration": 0.5532872375000001,
+      "minimum_block_ms": 44.1055,
+      "trials": 10,
+      "speedup": 65.5630353831783,
+      "interval_95": [
+        65.06278229667069,
+        66.10813304310487
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "Mojo SIMD",
+      "median_ms_per_iteration": 0.18905,
+      "minimum_block_ms": 15.072,
+      "trials": 10,
+      "speedup": 191.60043522006208,
+      "interval_95": [
+        190.2867279830486,
+        193.6527970153196
+      ]
+    }
+  ],
+  "across_seeds": {
+    "Python scalar": {
+      "speedup": 1.0,
+      "range": [
+        1.0,
+        1.0
+      ]
+    },
+    "Go scalar": {
+      "speedup": 56.204705764123744,
+      "range": [
+        53.672747780597426,
+        56.99710538396609
+      ]
+    },
+    "Mojo scalar": {
+      "speedup": 79.88302152362922,
+      "range": [
+        79.71757684352184,
+        80.79708701345784
+      ]
+    },
+    "Go unrolled": {
+      "speedup": 64.97945835809193,
+      "range": [
+        63.79843542778555,
+        65.5630353831783
+      ]
+    },
+    "Mojo SIMD": {
+      "speedup": 191.60043522006208,
+      "range": [
+        190.94864520881504,
+        192.85624017068233
+      ]
+    }
+  }
+}

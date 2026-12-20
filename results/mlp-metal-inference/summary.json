@@ -1,0 +1,192 @@
+{
+  "per_seed": [
+    {
+      "seed": 17,
+      "language": "python",
+      "trials": 10,
+      "ms_per_step": 0.230044,
+      "iqr_ms": [
+        0.2298425,
+        0.2301885
+      ],
+      "diagnostic": false,
+      "examples_per_second": 278207.6472327033,
+      "baseline": "python",
+      "speedup": 1.0,
+      "confidence_interval": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "seed": 17,
+      "language": "go",
+      "trials": 10,
+      "ms_per_step": 0.229215,
+      "iqr_ms": [
+        0.229094,
+        0.2295615
+      ],
+      "diagnostic": false,
+      "examples_per_second": 279213.8385358724,
+      "baseline": "python",
+      "speedup": 1.0040201784800384,
+      "confidence_interval": [
+        1.0006112233761306,
+        1.005305503038219
+      ]
+    },
+    {
+      "seed": 17,
+      "language": "mojo",
+      "trials": 10,
+      "ms_per_step": 0.229698,
+      "iqr_ms": [
+        0.2294435,
+        0.2302925
+      ],
+      "diagnostic": false,
+      "examples_per_second": 278626.718560893,
+      "baseline": "python",
+      "speedup": 1.0016862528180037,
+      "confidence_interval": [
+        0.99842787272172,
+        1.003101704229048
+      ]
+    },
+    {
+      "seed": 29,
+      "language": "python",
+      "trials": 10,
+      "ms_per_step": 0.229886,
+      "iqr_ms": [
+        0.229597,
+        0.2300525
+      ],
+      "diagnostic": false,
+      "examples_per_second": 278398.85856467986,
+      "baseline": "python",
+      "speedup": 1.0,
+      "confidence_interval": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "seed": 29,
+      "language": "go",
+      "trials": 10,
+      "ms_per_step": 0.229463,
+      "iqr_ms": [
+        0.229263,
+        0.2295395
+      ],
+      "diagnostic": false,
+      "examples_per_second": 278912.0686123689,
+      "baseline": "python",
+      "speedup": 1.0014117206976096,
+      "confidence_interval": [
+        1.0002659478983627,
+        1.0035894382966801
+      ]
+    },
+    {
+      "seed": 29,
+      "language": "mojo",
+      "trials": 10,
+      "ms_per_step": 0.229779,
+      "iqr_ms": [
+        0.229525,
+        0.230063
+      ],
+      "diagnostic": false,
+      "examples_per_second": 278528.4991230704,
+      "baseline": "python",
+      "speedup": 1.000569571434343,
+      "confidence_interval": [
+        0.9989485118401042,
+        1.0015882435074002
+      ]
+    },
+    {
+      "seed": 41,
+      "language": "python",
+      "trials": 10,
+      "ms_per_step": 0.230278,
+      "iqr_ms": [
+        0.229938,
+        0.2304455
+      ],
+      "diagnostic": false,
+      "examples_per_second": 277924.94289510936,
+      "baseline": "python",
+      "speedup": 1.0,
+      "confidence_interval": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "seed": 41,
+      "language": "go",
+      "trials": 10,
+      "ms_per_step": 0.229623,
+      "iqr_ms": [
+        0.229172,
+        0.229878
+      ],
+      "diagnostic": false,
+      "examples_per_second": 278717.7242697813,
+      "baseline": "python",
+      "speedup": 1.0025904527636333,
+      "confidence_interval": [
+        1.001304999491656,
+        1.0042347222093377
+      ]
+    },
+    {
+      "seed": 41,
+      "language": "mojo",
+      "trials": 10,
+      "ms_per_step": 0.229956,
+      "iqr_ms": [
+        0.229543,
+        0.2300925
+      ],
+      "diagnostic": false,
+      "examples_per_second": 278314.11226495507,
+      "baseline": "python",
+      "speedup": 1.0011788041946614,
+      "confidence_interval": [
+        1.0000870057407,
+        1.0044942738804368
+      ]
+    }
+  ],
+  "across_seeds": {
+    "python": {
+      "seeds": 3,
+      "median": 1.0,
+      "range": [
+        1.0,
+        1.0
+      ]
+    },
+    "go": {
+      "seeds": 3,
+      "median": 1.0025904527636333,
+      "range": [
+        1.0014117206976096,
+        1.0040201784800384
+      ]
+    },
+    "mojo": {
+      "seeds": 3,
+      "median": 1.0011788041946614,
+      "range": [
+        1.000569571434343,
+        1.0016862528180037
+      ]
+    }
+  }
+}

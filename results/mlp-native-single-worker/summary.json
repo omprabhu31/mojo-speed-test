@@ -1,0 +1,192 @@
+{
+  "per_seed": [
+    {
+      "seed": 17,
+      "language": "python",
+      "trials": 10,
+      "ms_per_step": 4.066759139,
+      "iqr_ms": [
+        4.0486719791666665,
+        4.082521104166666
+      ],
+      "diagnostic": false,
+      "examples_per_second": 1967.1683831187427,
+      "baseline": "python",
+      "speedup": 1.0,
+      "confidence_interval": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "seed": 17,
+      "language": "go",
+      "trials": 10,
+      "ms_per_step": 0.014792763666666665,
+      "iqr_ms": [
+        0.014670520833333334,
+        0.0152914445
+      ],
+      "diagnostic": false,
+      "examples_per_second": 540804.9624984433,
+      "baseline": "python",
+      "speedup": 272.6879938143015,
+      "confidence_interval": [
+        265.19868867414715,
+        279.80746421078476
+      ]
+    },
+    {
+      "seed": 17,
+      "language": "mojo",
+      "trials": 10,
+      "ms_per_step": 0.009132333333333334,
+      "iqr_ms": [
+        0.009072166666666666,
+        0.009294666666666666
+      ],
+      "diagnostic": false,
+      "examples_per_second": 876008.3220790597,
+      "baseline": "python",
+      "speedup": 444.2386047776798,
+      "confidence_interval": [
+        434.902132976493,
+        450.8381312732055
+      ]
+    },
+    {
+      "seed": 29,
+      "language": "python",
+      "trials": 10,
+      "ms_per_step": 4.0392581666666665,
+      "iqr_ms": [
+        4.029521666666667,
+        4.069449062666667
+      ],
+      "diagnostic": false,
+      "examples_per_second": 1980.5616947237302,
+      "baseline": "python",
+      "speedup": 1.0,
+      "confidence_interval": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "seed": 29,
+      "language": "go",
+      "trials": 10,
+      "ms_per_step": 0.014787305333333334,
+      "iqr_ms": [
+        0.014727611333333335,
+        0.014895215333333333
+      ],
+      "diagnostic": false,
+      "examples_per_second": 541004.5860057081,
+      "baseline": "python",
+      "speedup": 273.4691852691576,
+      "confidence_interval": [
+        271.31418669799154,
+        275.8579539128151
+      ]
+    },
+    {
+      "seed": 29,
+      "language": "mojo",
+      "trials": 10,
+      "ms_per_step": 0.009158666666666666,
+      "iqr_ms": [
+        0.009134666666666666,
+        0.0091735
+      ],
+      "diagnostic": false,
+      "examples_per_second": 873489.5909157083,
+      "baseline": "python",
+      "speedup": 440.69671764163945,
+      "confidence_interval": [
+        439.49224216746495,
+        443.1976653058249
+      ]
+    },
+    {
+      "seed": 41,
+      "language": "python",
+      "trials": 10,
+      "ms_per_step": 4.02188375,
+      "iqr_ms": [
+        4.003163881666667,
+        4.034390513833333
+      ],
+      "diagnostic": false,
+      "examples_per_second": 1989.1176615932773,
+      "baseline": "python",
+      "speedup": 1.0,
+      "confidence_interval": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "seed": 41,
+      "language": "go",
+      "trials": 10,
+      "ms_per_step": 0.014952027666666666,
+      "iqr_ms": [
+        0.014820652833333333,
+        0.015110604166666666
+      ],
+      "diagnostic": false,
+      "examples_per_second": 535044.4888377793,
+      "baseline": "python",
+      "speedup": 269.65744250111027,
+      "confidence_interval": [
+        261.5622495301712,
+        273.9480825128479
+      ]
+    },
+    {
+      "seed": 41,
+      "language": "mojo",
+      "trials": 10,
+      "ms_per_step": 0.009047666666666666,
+      "iqr_ms": [
+        0.009004833333333333,
+        0.0091805
+      ],
+      "diagnostic": false,
+      "examples_per_second": 884205.8726006707,
+      "baseline": "python",
+      "speedup": 443.76590227395906,
+      "confidence_interval": [
+        438.4694518910303,
+        449.7289558486392
+      ]
+    }
+  ],
+  "across_seeds": {
+    "python": {
+      "seeds": 3,
+      "median": 1.0,
+      "range": [
+        1.0,
+        1.0
+      ]
+    },
+    "go": {
+      "seeds": 3,
+      "median": 272.6879938143015,
+      "range": [
+        269.65744250111027,
+        273.4691852691576
+      ]
+    },
+    "mojo": {
+      "seeds": 3,
+      "median": 443.76590227395906,
+      "range": [
+        440.69671764163945,
+        444.2386047776798
+      ]
+    }
+  }
+}

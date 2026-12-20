@@ -1,0 +1,378 @@
+{
+  "per_seed": [
+    {
+      "seed": 17,
+      "language": "go/1",
+      "trials": 10,
+      "ms_per_step": 38.27198960714286,
+      "iqr_ms": [
+        38.099864571428576,
+        38.54294423214286
+      ],
+      "diagnostic": false,
+      "examples_per_second": 1672.2412567768731,
+      "baseline": "go/1",
+      "speedup": 1.0,
+      "confidence_interval": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "seed": 17,
+      "language": "mojo/1",
+      "trials": 10,
+      "ms_per_step": 27.88828571428571,
+      "iqr_ms": [
+        27.753642857142857,
+        28.174892857142858
+      ],
+      "diagnostic": false,
+      "examples_per_second": 2294.870350070178,
+      "baseline": "mojo/1",
+      "speedup": 1.0,
+      "confidence_interval": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "seed": 17,
+      "language": "go/2",
+      "trials": 10,
+      "ms_per_step": 20.21169492857143,
+      "iqr_ms": [
+        19.893883910714287,
+        20.42762946428571
+      ],
+      "diagnostic": false,
+      "examples_per_second": 3166.483574295842,
+      "baseline": "go/1",
+      "speedup": 1.9097724194221657,
+      "confidence_interval": [
+        1.854310356768714,
+        1.9302013942185168
+      ]
+    },
+    {
+      "seed": 17,
+      "language": "mojo/2",
+      "trials": 10,
+      "ms_per_step": 14.553,
+      "iqr_ms": [
+        14.515964285714286,
+        14.681625
+      ],
+      "diagnostic": false,
+      "examples_per_second": 4397.718683432969,
+      "baseline": "mojo/1",
+      "speedup": 1.9073283052931775,
+      "confidence_interval": [
+        1.8887002827475496,
+        1.9446621465482061
+      ]
+    },
+    {
+      "seed": 17,
+      "language": "go/4",
+      "trials": 10,
+      "ms_per_step": 12.128611642857143,
+      "iqr_ms": [
+        11.418415875,
+        13.350820714285714
+      ],
+      "diagnostic": false,
+      "examples_per_second": 5276.778734826692,
+      "baseline": "go/1",
+      "speedup": 3.172156971384714,
+      "confidence_interval": [
+        2.8189140428537964,
+        3.359324092423071
+      ]
+    },
+    {
+      "seed": 17,
+      "language": "mojo/4",
+      "trials": 10,
+      "ms_per_step": 8.049142857142858,
+      "iqr_ms": [
+        7.977946428571428,
+        8.152178571428571
+      ],
+      "diagnostic": false,
+      "examples_per_second": 7951.157177339202,
+      "baseline": "mojo/1",
+      "speedup": 3.4579919483581714,
+      "confidence_interval": [
+        3.380136114066424,
+        3.5003335737468446
+      ]
+    },
+    {
+      "seed": 29,
+      "language": "go/1",
+      "trials": 10,
+      "ms_per_step": 37.92302828571428,
+      "iqr_ms": [
+        37.65369716071428,
+        38.296794642857144
+      ],
+      "diagnostic": false,
+      "examples_per_second": 1687.6289392772198,
+      "baseline": "go/1",
+      "speedup": 1.0,
+      "confidence_interval": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "seed": 29,
+      "language": "mojo/1",
+      "trials": 10,
+      "ms_per_step": 27.933214285714286,
+      "iqr_ms": [
+        27.41948214285714,
+        28.56382142857143
+      ],
+      "diagnostic": false,
+      "examples_per_second": 2291.1792157314003,
+      "baseline": "mojo/1",
+      "speedup": 1.0,
+      "confidence_interval": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "seed": 29,
+      "language": "go/2",
+      "trials": 10,
+      "ms_per_step": 20.08926789285714,
+      "iqr_ms": [
+        19.92163992857143,
+        20.21587207142857
+      ],
+      "diagnostic": false,
+      "examples_per_second": 3185.7806039191496,
+      "baseline": "go/1",
+      "speedup": 1.8845768435767802,
+      "confidence_interval": [
+        1.8652348977762567,
+        1.9080962560590065
+      ]
+    },
+    {
+      "seed": 29,
+      "language": "mojo/2",
+      "trials": 10,
+      "ms_per_step": 14.362357142857144,
+      "iqr_ms": [
+        14.286267857142857,
+        14.505107142857144
+      ],
+      "diagnostic": false,
+      "examples_per_second": 4456.0930607291875,
+      "baseline": "mojo/1",
+      "speedup": 1.9246565694727882,
+      "confidence_interval": [
+        1.8831773634055935,
+        1.9576998226193414
+      ]
+    },
+    {
+      "seed": 29,
+      "language": "go/4",
+      "trials": 10,
+      "ms_per_step": 11.6871265,
+      "iqr_ms": [
+        11.36899625,
+        12.387903267857144
+      ],
+      "diagnostic": false,
+      "examples_per_second": 5476.11083015145,
+      "baseline": "go/1",
+      "speedup": 3.229108497943451,
+      "confidence_interval": [
+        3.0478884023607846,
+        3.348070096155036
+      ]
+    },
+    {
+      "seed": 29,
+      "language": "mojo/4",
+      "trials": 10,
+      "ms_per_step": 8.402857142857144,
+      "iqr_ms": [
+        8.219553571428571,
+        8.723910714285715
+      ],
+      "diagnostic": false,
+      "examples_per_second": 7616.456987419244,
+      "baseline": "mojo/1",
+      "speedup": 3.3918472370064876,
+      "confidence_interval": [
+        3.109689276384171,
+        3.4511738239876752
+      ]
+    },
+    {
+      "seed": 41,
+      "language": "go/1",
+      "trials": 10,
+      "ms_per_step": 37.59622617857143,
+      "iqr_ms": [
+        37.16300151785714,
+        37.91130726785714
+      ],
+      "diagnostic": false,
+      "examples_per_second": 1702.2985151759149,
+      "baseline": "go/1",
+      "speedup": 1.0,
+      "confidence_interval": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "seed": 41,
+      "language": "mojo/1",
+      "trials": 10,
+      "ms_per_step": 27.43925,
+      "iqr_ms": [
+        27.20917857142857,
+        27.659125
+      ],
+      "diagnostic": false,
+      "examples_per_second": 2332.4252667255846,
+      "baseline": "mojo/1",
+      "speedup": 1.0,
+      "confidence_interval": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "seed": 41,
+      "language": "go/2",
+      "trials": 10,
+      "ms_per_step": 20.37327828571429,
+      "iqr_ms": [
+        20.081143642857143,
+        20.59537651785714
+      ],
+      "diagnostic": false,
+      "examples_per_second": 3141.3697443516835,
+      "baseline": "go/1",
+      "speedup": 1.841155724106655,
+      "confidence_interval": [
+        1.8153094961280198,
+        1.8933008309874764
+      ]
+    },
+    {
+      "seed": 41,
+      "language": "mojo/2",
+      "trials": 10,
+      "ms_per_step": 14.250964285714286,
+      "iqr_ms": [
+        14.139660714285714,
+        14.492571428571429
+      ],
+      "diagnostic": false,
+      "examples_per_second": 4490.924173050947,
+      "baseline": "mojo/1",
+      "speedup": 1.9212552227845632,
+      "confidence_interval": [
+        1.8685011824990145,
+        1.945207550974116
+      ]
+    },
+    {
+      "seed": 41,
+      "language": "go/4",
+      "trials": 10,
+      "ms_per_step": 11.23473657142857,
+      "iqr_ms": [
+        11.169196464285715,
+        11.49085792857143
+      ],
+      "diagnostic": false,
+      "examples_per_second": 5696.617770527928,
+      "baseline": "go/1",
+      "speedup": 3.332081412058688,
+      "confidence_interval": [
+        3.174663966418957,
+        3.376606032672596
+      ]
+    },
+    {
+      "seed": 41,
+      "language": "mojo/4",
+      "trials": 10,
+      "ms_per_step": 8.124428571428572,
+      "iqr_ms": [
+        8.013696428571428,
+        8.552928571428572
+      ],
+      "diagnostic": false,
+      "examples_per_second": 7877.477097290358,
+      "baseline": "mojo/1",
+      "speedup": 3.3839035709710323,
+      "confidence_interval": [
+        3.1308408552199483,
+        3.4359085556426514
+      ]
+    }
+  ],
+  "across_seeds": {
+    "go/1": {
+      "seeds": 3,
+      "median": 1.0,
+      "range": [
+        1.0,
+        1.0
+      ]
+    },
+    "mojo/1": {
+      "seeds": 3,
+      "median": 1.0,
+      "range": [
+        1.0,
+        1.0
+      ]
+    },
+    "go/2": {
+      "seeds": 3,
+      "median": 1.8845768435767802,
+      "range": [
+        1.841155724106655,
+        1.9097724194221657
+      ]
+    },
+    "mojo/2": {
+      "seeds": 3,
+      "median": 1.9212552227845632,
+      "range": [
+        1.9073283052931775,
+        1.9246565694727882
+      ]
+    },
+    "go/4": {
+      "seeds": 3,
+      "median": 3.229108497943451,
+      "range": [
+        3.172156971384714,
+        3.332081412058688
+      ]
+    },
+    "mojo/4": {
+      "seeds": 3,
+      "median": 3.3918472370064876,
+      "range": [
+        3.3839035709710323,
+        3.4579919483581714
+      ]
+    }
+  }
+}

@@ -1,6 +1,86 @@
 # Python, Go and Mojo ML timing study
 
-This repository contains the proposed study protocol. The benchmark runners, environment lockfile and measured results are pending implementation.
+This repository implements the local CPU and Apple Metal portions of the study. It includes an isolated toolchain, deterministic fixtures, an independent float64 reference and a fresh-process timing harness. Linux CPU environments are resolved in the lockfile. Linux execution and the shared CUDA backend still need validation and implementation respectively.
+
+Browse the [published results](results/README.md) for the raw timing records, verification and summaries on Apple M5.
+
+## Run the benchmark
+
+On Apple silicon macOS, start from the repository root. The launcher installs the pinned Pixi release after checking its published archive digest. Environment installation and source builds run before timed trials. All toolchains and generated files stay inside this checkout. [Pixi v0.86.0 release artifacts](https://github.com/prefix-dev/pixi/releases/tag/v0.86.0)
+
+```sh
+./scripts/study-env install --locked -e cpu
+./scripts/study-env run --locked -e cpu doctor
+./scripts/study-env run --locked -e cpu verify
+./scripts/study-env run --locked -e cpu smoke
+```
+
+For the single-worker native CPU comparison, add `--backend native` to `verify`, `pilot` or `study`. For paired native Go and Mojo partition scaling, pass `--sweep 1 2 4 --compiled-only`. For the shared OpenBLAS row, use the same sweep without `--compiled-only` or `--backend native`. Python participates in the Smoke and Small single-worker native rows and in the shared OpenBLAS thread sweep.
+
+For Metal, use Apple silicon with the macOS and Xcode requirements below. Select an installed Xcode and ensure `xcrun --find metal` succeeds. The doctor task builds the Metal library and runs a native Mojo device probe with checked readback.
+
+```sh
+./scripts/study-env install --locked -e metal
+./scripts/study-env run --locked -e metal doctor
+./scripts/study-env run --locked -e metal verify
+./scripts/study-env run --locked -e metal smoke
+```
+
+The Metal training run includes the three drivers of the same custom Metal kernels and one Mojo-native GPU implementation. Both implementations keep features and weights resident during steady-state training. Add `--workload inference` on either shared backend to measure blocks of forward-only predictions after 20 fixed training updates. Inference reuses a resident batch, and verification checks every output logit against the independent reference. Use batch 1 for a small request and a larger batch to measure throughput.
+
+Run a pilot before a study. This example uses the Medium shape and a 64-example batch. The software suppresses comparative speedups for smoke runs and for study comparisons without ten valid matched blocks. Blocks must be at least 50 ms by default. A separate experiment may declare a shorter threshold with `--min-block-ms`, down to 10 ms. Keep the same step count and batch size for every driver in a matched comparison.
+
+```sh
+./scripts/study-env run --locked -e cpu pilot --preset medium --batch 64 --steps 100 --warmup 12
+./scripts/study-env run --locked -e cpu study --preset medium --batch 64 --steps 200 --warmup 12 --seeds 17 29 41
+./scripts/study-env run --locked -e cpu report --output "runs/EXAMPLE_RUN_DIRECTORY"
+```
+
+Replace `EXAMPLE_RUN_DIRECTORY` with the directory name printed by the study. Each run creates a fresh directory under `runs/`. It includes `metadata.json`, per-seed numerical verification, `trials.jsonl` and a regenerated `summary.json`. A fresh process runs every timed block. A failed process is retained as an error record in the corresponding trial. The currently exposed training boundaries are build wall time, synchronised steady-state wall time and process wall time. Process wall time includes setup and the configured warm-up. The end-to-end benchmark does not collect per-kernel device timestamps, allocation peaks or per-request inference tails. The standalone diagnostic below measures Metal device time and staging for one dense layer.
+
+### Local M5 study settings
+
+Use `./scripts/study-env run --locked -e PROFILE study --preset medium --batch 64 --seeds 17 29 41` with the profile and additional arguments below. The default is ten trials per seed per variant. Run the rows sequentially on an otherwise idle host. The native CPU sweep measures Go and Mojo at one, two and four partitions. The shared CPU sweep uses one, two and four OpenBLAS threads with Python, Go and Mojo.
+
+| Measurement | Profile | Additional arguments |
+| --- | --- | --- |
+| Shared CPU training | `cpu` | `--steps 140 --warmup 12 --sweep 1 2 4` |
+| Shared and native Metal training | `metal` | `--steps 160 --warmup 12` |
+| Native CPU training | `cpu` | `--backend native --steps 14 --warmup 8 --sweep 1 2 4` |
+| Shared CPU inference | `cpu` | `--workload inference --steps 300 --warmup 20` |
+| Shared Metal inference | `metal` | `--workload inference --steps 500 --warmup 20` |
+
+These settings yielded 750 qualified timing blocks on the Apple M5 study host. Each run directory preserves the measured configuration and trial data. Re-pilot the settings on a different machine before interpreting speedups.
+
+### Matched native Python, Go and Mojo loops
+
+The Medium native sweep measures compiled Go and Mojo builds. The three-language native comparison uses the Smoke shape and a batch of eight to keep repeated Python runs feasible. All three execute the FP32 training loops directly and use one worker. Python explicitly rounds operations to FP32, so its timings include that conversion cost. This is a comparison of the specified implementations and arithmetic contract.
+
+Use `--backend native --preset smoke --batch 8 --steps 1500 --warmup 20 --min-block-ms 10` for the recorded native run. The 10 ms floor keeps timer quantisation small relative to the block even at the measured 1 µs granularity of the local Mojo clock. The 1,800-step pilot measured about 16 ms for the fastest driver, so the collection fixed 1,500 updates for all drivers before starting. A subsequent 1,500-step diagnostic separately checked the chosen length. The fastest driver's individual blocks must clear the floor to qualify. Collect ten fresh-process trials per seed for seeds 17, 29 and 41. The published OpenBLAS and Metal comparisons use the default 50 ms floor.
+
+For the shared OpenBLAS control at the same Smoke shape and batch size, use `--preset smoke --batch 8 --steps 36000 --warmup 100`. The measured work per update is the same model and shape, and the sampling block length reflects the different per-update time.
+
+The [Lloyd k-means study](experiments/kmeans/README.md) checks the native performance question using ordinary double-precision Python floats. It trains a clustering model on CPU and includes separate scalar and four-lane distance implementations.
+
+### Metal phase diagnostic
+
+Run this after the Metal doctor task has built the shared shader library. The diagnostic records host submission time, host time through synchronisation and Metal device timestamps. It uses an explicit 128 KiB shared-to-private blit, the shared kernel for one width-512 dense layer at batch 64, and a 128 KiB private-to-shared readback. These are separate command buffers with verified results. The staging path describes an explicit copy on unified memory.
+
+```sh
+./scripts/study-env run --locked -e metal xcrun -sdk macosx clang -O3 -fobjc-arc \
+  -framework Foundation -framework Metal analysis/metal_phases.m -o build/shared-metal/metal-phases
+./scripts/study-env run --locked -e metal build/shared-metal/metal-phases \
+  build/shared-metal/trainer.metallib 30
+```
+
+To make a comparison chart from completed studies on the same host, pass their run directories to the plotter. It uses per-seed timing medians from the regenerated summaries.
+
+```sh
+./scripts/study-env run --locked -e cpu python analysis/compare.py \
+  runs/CPU_RUN runs/METAL_RUN --output runs/comparison.html
+```
+
+If a build or device check fails, confirm the profile, architecture and selected Xcode, and run `doctor` again. Rebuild after moving a checkout to another directory. Build and environment paths are generated for the current checkout. The `cuda` profile is a locked dependency target. CUDA timings require a supported Linux host and a shared CUDA implementation.
 
 The three languages in the study are Python, Go and Mojo. The Python runner uses CPython, the standard Python interpreter, with a pinned version and build so readers can reproduce the runtime being timed.
 
@@ -26,6 +106,16 @@ Use seeded synthetic data generated once per fixture by a locked Python tool. Ge
 | Medium | 512 | 512, 256 | 32 | 64, 256 |
 | Large | 1,024 | 2,048, 1,024 | 64 | 128, 512 |
 
+### Fixture and arithmetic format
+
+The fixture starts with six little-endian signed 32-bit integers giving training rows, input width, first hidden width, second hidden width, class count and validation rows. The remainder is row-major training features, training labels, alternating weights and biases for the three layers, validation features and validation labels. Features and parameters are binary32, and labels are signed 32-bit integers. The generator applies the training permutation before writing the file so every runner can cycle through the same contiguous batches. Data, training order and parameter initialisation use separate deterministic seed streams.
+
+The arithmetic uses row-major matrix products, FP32 values and accumulation, native exponential and logarithm, a batch-mean softmax loss, and ReLU derivative zero at zero. The Adam learning rate is 0.001 with betas 0.9 and 0.999, epsilon 1e-8 after the square root, and FP64 bias-correction factors rounded to FP32. Shared CPU uses OpenBLAS accumulation order. Explicit nested CPU loops accumulate dot products in increasing input order. CPython emulates operation-level FP32 round trips, while native toolchains may generate SIMD for independent outputs. The current native timing rows therefore describe the selected CPU builds and their generated code. Metal uses safe FP32 math with contraction off in the shared shader, and Mojo uses `--fp-mode contract=off` for the native builds.
+
+The numerical gates check the full state after every update in the 1-step and 3-step verification sequences against a NumPy float64 reference. Fixed absolute and relative tolerances are 2e-5/2e-4 for parameters, 3e-6/3e-4 for gradients, 5e-7/3e-4 for first moments, and 1e-8/6e-4 for second moments. Loss uses 2e-6/5e-5. Inference logits use 5e-5/5e-4 after the fixed pretraining sequence. The verifier recomputes the independent forward and backward pass at the preceding checkpoint. It checks each gradient before using it as input to an independent Adam update. This preserves the tolerances when a near-zero gradient is sensitive to FP32 cancellation. The verifier also records holdout metrics for the driver and an independent training run. Inference verification compares all logits for the fixed driver-trained checkpoint.
+
+### Preset selection
+
 Use a pilot to fix batches, step counts, dataset sizes and memory limits before collecting results. Scalar Python runs the smoke and small presets, with the same matched configurations run in Go and Mojo. Larger cases belong to the optimised configurations. Measure inference at batch 1 and at a throughput-oriented batch size for each eligible preset. Declare which combinations are in scope before running the study. Include Large in the advertised macOS suite only if the pilot records fixture size and peak memory with enough headroom on the 16 GiB unified-memory host.
 
 Use FP32 for arrays and the main computation. Define the scalar arithmetic contract before implementation, including how Python's binary64 built-ins are rounded, accumulation precision, FMA policy, stable softmax, loss reduction, ReLU at zero, and the exact Adam variant. Disable reduced-precision modes such as TF32 in the main GPU suite and verify backend settings. Record FMA and reduction differences within the FP32 comparison. A future mixed-precision experiment would have its own table and correctness gates. [NVIDIA cuBLAS precision controls](https://docs.nvidia.com/cuda/cublas/index.html)
@@ -42,7 +132,7 @@ Use FP32 for arrays and the main computation. Define the scalar arithmetic contr
 
 For the shared configurations, expose operations individually so the three drivers still schedule the training step. Use Python `ctypes`, Go `cgo` and Mojo's C FFI. Use opaque C-owned handles for device state and buffers. Resolve the pinned shared library by absolute path through each driver’s platform loader or linker configuration, verify the loaded build, and use the same batching of calls. Measure an empty ABI call and a small operation independently to explain dispatch costs. These rows compare language bindings and orchestration, with substantial computation delegated to the same library. Native-parallel rows report the chosen kernel implementations and their optimisations.
 
-On Apple silicon, export a C ABI from an Objective-C Metal and MPS wrapper. For custom Metal kernels, use safe math, precise FP32 functions and the contraction policy defined by the arithmetic contract. Use MPS matrix multiplication if its precision can be established against the contract. Provide a custom FP32 Metal GEMM when the MPS path cannot be qualified. Use native Mojo Metal kernels for the Mojo-specific path. On Linux with a supported NVIDIA GPU, use CUDA kernels plus cuBLAS in the shared library. Comparisons stay within a machine, backend and precision mode. Profiles with failed backend or precision checks produce an explicit skipped record and reason. [Modular GPU hardware compatibility](https://max.modular.com/gpu/hardware-compatibility/), [Apple Metal math modes](https://developer.apple.com/documentation/metal/mtlcompileoptions/mathmode), [Mojo C FFI](https://mojolang.org/docs/manual/c-ffi/)
+On Apple silicon, the shared library exports a C ABI from an Objective-C Metal wrapper. For custom Metal kernels, use safe math, precise FP32 functions and the contraction policy defined by the arithmetic contract. The measured Metal implementation uses a custom FP32 kernel. MPS matrix multiplication is a possible additional configuration if it can pass the same precision contract. Use native Mojo Metal kernels for the Mojo-specific path. On Linux with a supported NVIDIA GPU, use CUDA kernels plus cuBLAS in the shared library. Comparisons stay within a machine, backend and precision mode. Profiles with failed backend or precision checks produce an explicit skipped record and reason. [Modular GPU hardware compatibility](https://max.modular.com/gpu/hardware-compatibility/), [Apple Metal math modes](https://developer.apple.com/documentation/metal/mtlcompileoptions/mathmode), [Mojo C FFI](https://mojolang.org/docs/manual/c-ffi/)
 
 ## Correctness gates
 
@@ -70,17 +160,13 @@ Retain raw trials, validation records, skips and failures. Report per-seed media
 
 ## Isolated reproduction workflow
 
-Use a project-local Pixi installation and locked environments named `cpu`, `metal` and `cuda`. The CPU profile targets Apple silicon macOS and x86-64 Linux. The Metal profile targets Apple silicon macOS. The CUDA profile targets Linux with a compatible NVIDIA GPU. Verify both CPU platform solves before advertising support. Use Mojo 1.3.0 as the initial stable candidate, with MAX 26.8 from the Modular channel (`https://conda.modular.com/max`) in both GPU profiles for `max.gpu.host.DeviceContext`. Lock the corresponding layout package if native kernels import it. Record exact package builds after the environment solve and smoke runs. For Metal, target macOS 15 or later with Xcode 16 or later and the matching Metal tools for the shared build. For CUDA, target NVIDIA driver 580 or later and a pinned CUDA 13.x toolkit compatible with the selected driver and GPU. A nightly comparison gets a separate environment, revision and results directory. [Mojo releases](https://mojolang.org/releases/), [MAX releases](https://max.modular.com/releases/), [MAX GPU runtime](https://max.modular.com/api/mojo/max/gpu/host/device_context/), [GPU prerequisites](https://max.modular.com/gpu/hardware-compatibility/), [Pixi for Mojo](https://mojolang.org/docs/pixi/)
+Use a project-local Pixi installation and locked environments named `cpu`, `metal` and `cuda`. The CPU profile targets Apple silicon macOS and x86-64 Linux. The Metal profile targets Apple silicon macOS. The CUDA profile targets Linux with a compatible NVIDIA GPU. Verify both CPU platform solves before advertising support. Use Mojo 1.3.0 as the initial stable candidate, with MAX Core 26.8 for native CPU partitioning and MAX 26.8 in both GPU profiles for `max.gpu.host.DeviceContext`, all from the stable Modular channel (`https://conda.modular.com/max`). Lock the corresponding layout package if native kernels import it. Record exact package builds after the environment solve and smoke runs. For Metal, target macOS 15 or later with Xcode 16 or later and the matching Metal tools for the shared build. For CUDA, target NVIDIA driver 580 or later and a pinned CUDA 13.x toolkit compatible with the selected driver and GPU. A nightly comparison gets a separate environment, revision and results directory. [Mojo releases](https://mojolang.org/releases/), [MAX releases](https://max.modular.com/releases/), [MAX GPU runtime](https://max.modular.com/api/mojo/max/gpu/host/device_context/), [GPU prerequisites](https://max.modular.com/gpu/hardware-compatibility/), [Pixi for Mojo](https://mojolang.org/docs/pixi/)
 
-After the code is in version control and a clean-checkout run passes, publish the study revision and add the exact tested commands and prerequisites to the release README. The task names below are the planned interface.
+Clone this repository and run the CPU or Metal commands above from its root. The launcher installs the pinned Pixi binary and sets up the project-local caches. The lockfile pins the language toolchains and numerical libraries. Host GPU drivers, SDKs and system frameworks are separate prerequisites.
 
-1. Clone the repository and select the published study tag or commit. Install the pinned Pixi launcher under `.study/bin/` using the documented upstream artifact and checksum.
-2. Select a profile and run `./.study/bin/pixi install --locked -e <profile>` from the repo root after applying the documented local-cache settings. The checked-in `pixi.toml` and `pixi.lock` will pin the conventional GIL-enabled CPython build, the cgo-enabled Go toolchain, Mojo, MAX in GPU profiles, native libraries, and the C compiler used by cgo and the shared library where packaging permits. Record exact host compiler and SDK builds where a project package is unavailable. Host GPU drivers, SDKs and system frameworks are prerequisites. The setup records their versions and checks compatibility. It does not install them.
-3. Use `./.study/bin/pixi run --locked -e <profile> doctor` to check executable paths, versions, available memory, precision settings and device access. Require an actual minimal GPU kernel launch for GPU profiles. Use `fixtures` to generate and checksum inputs, and `verify` to build and run the shared numerical checks.
-4. Use `smoke` for a short end-to-end run and `pilot` to check timing and memory headroom. Run `study` with a published preset and seeds. Store each execution in a new directory under `runs/` and record the invocation, lockfile digest and fixture hashes there. Document how to resume a partial session without duplicating trials.
-5. Run `report` on a run directory to regenerate summary tables and figures from the raw timings. The completed README will include an example CPU session, one session per verified GPU profile, artifact locations, and troubleshooting for dependency locks, missing GPU access and timeouts.
+Use `fixtures` to generate and checksum inputs, `verify` to check the numerical results, and `smoke` to check the complete execution path. Use `pilot` to establish a timing block length before running `study`. Each study starts a new run directory. Use `report` to regenerate its summary. For an interrupted run, start a fresh invocation and retain the incomplete directory separately.
 
-The launcher, package cache, temporary files and machine-local settings go under `.study/`. Pixi environments go under `.pixi/`, fixtures under `fixtures/generated/`, binaries under `build/` and run outputs under `runs/`. The wrapper sets absolute project-local paths for `PIXI_HOME`, `PIXI_CACHE_DIR`, `MODULAR_CACHE_DIR`, `MODULAR_MAX_CACHE_DIR`, `TMPDIR`, Go’s `GOCACHE` and `GOMODCACHE`, and other runtime caches before installation or execution. Set `PIXI_NO_CONFIG=1` to skip user and system config, keep channels in `pixi.toml`, and use `GOTOOLCHAIN=local`. Invoke every task through `./.study/bin/pixi run --locked -e <profile>` within the wrapper environment. It checks resolved executable paths and keeps downloads out of the timing phase. Publish source, lockfiles, schema, analysis scripts and small representative results. Ignore environment files, caches, binaries and generated fixtures. [Pixi cache settings](https://pixi.prefix.dev/latest/reference/environment_variables/), [MAX cache settings](https://max.modular.com/environment-variables/), [Go toolchain selection](https://go.dev/doc/toolchain)
+The launcher, package cache, temporary files and machine-local settings go under `.study/`. Pixi environments go under `.pixi/`, fixtures under `fixtures/generated/`, binaries under `build/` and run outputs under `runs/`. The wrapper sets absolute project-local paths for `PIXI_HOME`, `PIXI_CACHE_DIR`, `MODULAR_CACHE_DIR`, `MODULAR_MAX_CACHE_DIR`, `TMPDIR`, Go’s `GOCACHE` and `GOMODCACHE`, and other runtime caches before installation or execution. Set `PIXI_NO_CONFIG=1` to skip user and system config, keep channels in `pixi.toml`, and use `GOTOOLCHAIN=local`. Invoke every task through `./scripts/study-env run --locked -e PROFILE` so the wrapper sets the isolated environment. It checks resolved executable paths and keeps downloads out of the timing phase. Publish source, lockfiles, schema, analysis scripts and small representative results. Ignore environment files, caches, binaries and generated fixtures. [Pixi cache settings](https://pixi.prefix.dev/latest/reference/environment_variables/), [MAX cache settings](https://max.modular.com/environment-variables/), [Go toolchain selection](https://go.dev/doc/toolchain)
 
 ## Implementation order
 

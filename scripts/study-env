@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+study_root="$(pwd -P)"
+study_local="$study_root/.study"
+mkdir -p "$study_local"/{bin,cache,tmp}
+export PIXI_HOME="$study_local/pixi-home"
+export PIXI_CACHE_DIR="$study_local/cache/pixi"
+export PIXI_NO_CONFIG=1
+export XDG_CACHE_HOME="$study_local/cache"
+export MODULAR_CACHE_DIR="$study_local/cache/modular"
+export MODULAR_MAX_CACHE_DIR="$MODULAR_CACHE_DIR/max"
+export TMPDIR="$study_local/tmp"
+export GOPATH="$study_local/go"
+export GOCACHE="$study_local/cache/go-build"
+export GOMODCACHE="$study_local/cache/go-mod"
+export GOTOOLCHAIN=local
+export GOENV=off
+export PYTHONNOUSERSITE=1
+export PYTHONPYCACHEPREFIX="$study_local/cache/python"
+export CUDA_CACHE_PATH="$study_local/cache/cuda"
+
+pixi="$study_local/bin/pixi"
+if [[ ! -x "$pixi" ]]; then
+    case "$(uname -s)-$(uname -m)" in
+        Darwin-arm64)
+            target=aarch64-apple-darwin
+            expected=ea7b162dc8be92d8d7aa104cf8e4a8f53864535dc4c06f9c00d8ae302012414f ;;
+        Linux-x86_64)
+            target=x86_64-unknown-linux-musl
+            expected=2cc953162d7e5d2023d2063743c7c7a1a1f3230d603e25203943246309803479 ;;
+        *) printf '%s\n' 'Unsupported Pixi launcher platform.' >&2; exit 1 ;;
+    esac
+    version=0.86.0
+    asset="pixi-$target.tar.gz"
+    base="https://github.com/prefix-dev/pixi/releases/download/v$version"
+    staging="$(mktemp -d "$TMPDIR/pixi.XXXXXXXX")"
+    trap 'rm -r "$staging"' EXIT
+    curl --fail --silent --show-error --location "$base/$asset" -o "$staging/$asset"
+    if command -v sha256sum >/dev/null; then
+        actual="$(sha256sum "$staging/$asset" | cut -d " " -f 1)"
+    else
+        actual="$(shasum -a 256 "$staging/$asset" | cut -d " " -f 1)"
+    fi
+    [[ "$actual" == "$expected" ]] || { printf '%s\n' 'Pixi archive checksum mismatch.' >&2; exit 1; }
+    tar -xzf "$staging/$asset" -C "$staging" pixi
+    mv "$staging/pixi" "$pixi"
+    rm -r "$staging"
+    trap - EXIT
+fi
+
+export STUDY_INVOCATION
+printf -v STUDY_INVOCATION '%q ' ./scripts/study-env "$@"
+exec "$pixi" "$@"

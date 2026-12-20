@@ -1,0 +1,108 @@
+{
+  "configuration": "shared-cpu",
+  "mode": "study",
+  "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "workload": "train",
+  "hardware": {
+    "processor": "Apple M5",
+    "memory_bytes": 17179869184,
+    "gpu_models": [
+      "Apple M5"
+    ],
+    "power_source": [
+      "Now drawing from 'AC Power'"
+    ]
+  },
+  "revision": "fc3bb761a5e8d52cc17606cec627c4feb4dc2c37",
+  "working_tree_dirty": true,
+  "lock_sha256": "0ce809db7c4ae9f2db901d66d6fcc5469d75fc9a2ace638348876a6a2a4f0ffe",
+  "library_sha256": "a19de8b2b6fa43caa8752ef8e0a6cc68594128fc418e705573f0681d93570827",
+  "languages": [
+    "python",
+    "go",
+    "mojo"
+  ],
+  "variants": [
+    {
+      "label": "python",
+      "driver": "python",
+      "threads": 1,
+      "baseline": "python"
+    },
+    {
+      "label": "go",
+      "driver": "go",
+      "threads": 1,
+      "baseline": "python"
+    },
+    {
+      "label": "mojo",
+      "driver": "mojo",
+      "threads": 1,
+      "baseline": "python"
+    }
+  ],
+  "launcher_invocation": "./scripts/study-env run --locked -e cpu study --preset smoke --batch 8 --steps 36000 --warmup 100 --seeds 17 29 41 ",
+  "argv": [
+    "study/run.py",
+    "study",
+    "--preset",
+    "smoke",
+    "--batch",
+    "8",
+    "--steps",
+    "36000",
+    "--warmup",
+    "100",
+    "--seeds",
+    "17",
+    "29",
+    "41"
+  ],
+  "platform": "darwin",
+  "cpu_count": 10,
+  "build": [
+    {
+      "compiler": "clang version 19.1.7",
+      "compiler_flags": "-O3 -ffp-contract=off -shared -fPIC",
+      "openblas": "OpenBLAS 0.3.34 NO_AFFINITY USE_OPENMP VORTEX MAX_THREADS=128",
+      "cgo_enabled": 1,
+      "openblas_threads": 1
+    }
+  ],
+  "build_wall_ns": 1196202292,
+  "python": "3.13.18 | packaged by conda-forge | (main, Nov 27 2026, 04:01:09) [Clang 22.1.8 ]",
+  "numpy": "2.4.6",
+  "go": "go version go1.26.7 darwin/arm64",
+  "mojo": "Mojo 1.3.0 (421b1046)",
+  "threads": [
+    1
+  ],
+  "warmup": 100,
+  "steps": 36000,
+  "batch": 8,
+  "minimum_block_ns": 50000000,
+  "seeds": [
+    17,
+    29,
+    41
+  ],
+  "order_seed": 81,
+  "preset": "smoke",
+  "trials": 10,
+  "source_sha256": {
+    "scripts/study-env": "d008bd0ec2bb3f3e3eebaf5cb8e425a75e9e9c99f422ab2783f83bdbb4ac25a6",
+    "pixi.toml": "a2b663b240f8bb36f2a28296503fcd2d9f97cc0ed42eeb28122680a57cc714c8",
+    "native/trainer.h": "11df22769b5908dc14b38f0c39427043d62b179cf18a5b8d369f85bc570e0a0f",
+    "native/runtime.c": "68b9e4144d42f142b5e43530637225e583ca58878934206d579c34afe69e962b",
+    "drivers/shared.py": "f0a14a5fa1e4c89cd596eecc4508635a422df8b38dc9ef95809d71b9523fea74",
+    "drivers/shared.go": "98f6aaa938c747eb539311b46277f1b57b8260df268b55e604125a3eeea21986",
+    "drivers/shared.mojo": "ae6f2975c3759d39279d2db802227c0b4d805fe1d139876fa441b7e381a69f47",
+    "study/build.py": "74a95b6ef658e90353dcb7283cc0c57e17b6a16132d0aef94f437d96171a61b9",
+    "study/run.py": "84eecce172b077858bbaea42eecb5265b4e4187d7ff5e67078592b4a9931b29a",
+    "study/reference.py": "847540991d8b031bc533e3d6e6eccb87ad832f9b1a6420e1885b5b34e4bde91b",
+    "study/fixtures.py": "315c0e673aec1e0eb4256b8c19080b49c475812959682a50bb7a4ed31d3118ff",
+    "native/trainer.c": "85b8ddf6e5c46b16fb520f73f288e62dfb3395b61f9ab64d0c3fe44035e718f5"
+  }
+}
