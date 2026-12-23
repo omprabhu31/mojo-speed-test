@@ -33,10 +33,15 @@ cuda-nvcc = "13.0.*"
 cuda-cudart-dev = "13.0.*"
 libcublas-dev = "13.*"
 
+# Rust and Mojo both ship lib/libLLVM.dylib, so rustc needs its own environment.
+[feature.rust.dependencies]
+rust = "==1.100.1"
+
 [environments]
 cpu = []
 metal = ["metal"]
 cuda = ["cuda"]
+rust = { features = ["rust"], no-default-feature = true }
 
 [tasks]
 doctor = "python study/run.py doctor"

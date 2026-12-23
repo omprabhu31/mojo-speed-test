@@ -60,7 +60,7 @@ Use `--backend native --preset smoke --batch 8 --steps 1500 --warmup 20 --min-bl
 
 For the shared OpenBLAS control at the same Smoke shape and batch size, use `--preset smoke --batch 8 --steps 36000 --warmup 100`. The measured work per update is the same model and shape, and the sampling block length reflects the different per-update time.
 
-The [Lloyd k-means study](experiments/kmeans/README.md) checks the native performance question using ordinary double-precision Python floats. It trains a clustering model on CPU and includes separate scalar and four-lane distance implementations.
+The [Lloyd k-means study](experiments/kmeans/README.md) checks the native performance question using ordinary double-precision Python floats. It trains a clustering model on CPU and includes separate scalar and four-lane distance implementations. It also adds Rust, which needs `./scripts/study-env install --locked -e rust`. The MLP comparisons cover Python, Go and Mojo only.
 
 ### Metal phase diagnostic
 

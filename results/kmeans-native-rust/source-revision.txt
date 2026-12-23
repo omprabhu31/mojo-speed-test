@@ -1,0 +1,1 @@
+f67ceefc55df6d23bc79fb08b97ccaa744d34a86 (study code from the hashed working-tree snapshot)

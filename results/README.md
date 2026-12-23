@@ -1,6 +1,6 @@
 # Apple M5 benchmark results
 
-The release contains 1,080 qualified timing records across eight measured runs and 90 Metal diagnostic records. Each benchmark variant ran ten fresh-process blocks for each of three seeds. The runs use the locked toolchain in this repository. See the [reproduction commands](../README.md) for configurations and the [k-means protocol](../experiments/kmeans/README.md) for the clustering experiment.
+The release contains 1,320 qualified timing records across nine measured runs and 90 Metal diagnostic records. Each benchmark variant ran ten fresh-process blocks for each of three seeds. The runs use the locked toolchains in this repository. See the [reproduction commands](../README.md) for configurations and the [k-means protocol](../experiments/kmeans/README.md) for the clustering experiment.
 
 | Run | Records | Summary | Raw trials |
 | --- | ---: | --- | --- |
@@ -12,8 +12,11 @@ The release contains 1,080 qualified timing records across eight measured runs a
 | MLP native single-worker comparison | 90 | [Summary](mlp-native-single-worker/summary.json) | [Trials](mlp-native-single-worker/trials.jsonl) |
 | MLP shared OpenBLAS control at the same shape | 90 | [Summary](mlp-openblas-small-control/summary.json) | [Trials](mlp-openblas-small-control/trials.jsonl) |
 | Native FP64 Lloyd k-means | 150 | [Results](kmeans-native/report.md) | [Trials](kmeans-native/trials.jsonl) |
+| Native FP64 Lloyd k-means with Rust | 240 | [Results](kmeans-native-rust/report.md) | [Trials](kmeans-native-rust/trials.jsonl) |
 | Metal dense-forward and staging diagnostic | 90 | [Phase timings](metal-phase-diagnostic/summary.md) | [Trials](metal-phase-diagnostic/trials.jsonl) |
 
 Each study directory includes its original run metadata and named configuration. MLP verification files record the independent numerical checks. For k-means, each trial records the verified objective and model hash. The runs were collected from working-tree source snapshots. The recorded Git revision identifies their common base commit, and the source hashes identify the code used at collection. The later reporting option for the native MLP block floor accounts for the harness hash difference between the earlier and later MLP cohorts.
+
+The run with Rust was collected later, after the lockfile gained a separate `rust` environment. The `cpu` and `metal` environments did not change, but the lockfile digest in its metadata differs from the other runs, which match the lockfile at commit `f67ceef`. The k-means harness and protocol were edited after collection so that reports list every recorded variant on any host and the README documents the vectorisation check. Their recorded hashes therefore differ from the checked-in files. The driver source files are unchanged.
 
 Regenerate summaries and figures into your own run directories. The checked-in results are the selected completed runs and standalone diagnostic. Local pilots, generated fixtures and model binaries are excluded.

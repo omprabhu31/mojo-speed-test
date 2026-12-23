@@ -18,12 +18,18 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 SHAPE = (2048, 32, 24)
 MINIMUM_BLOCK_NS = 10_000_000
+# rustc lives in a separate environment because its libLLVM conflicts with Mojo's.
+RUSTC = ROOT / ".pixi" / "envs" / "rust" / "bin" / "rustc"
+RUST_FLAGS = ("-C", "opt-level=3", "-C", "codegen-units=1", "-C", "target-cpu=native")
 VARIANTS = (
     ("Python scalar", "python", "scalar"),
     ("Go scalar", "go", "scalar"),
     ("Mojo scalar", "mojo", "scalar"),
+    ("Rust scalar", "rust", "scalar"),
     ("Go unrolled", "go", "unroll"),
+    ("Rust unrolled", "rust", "unroll"),
     ("Mojo SIMD", "mojo", "simd"),
+    ("Rust SIMD", "rust", "simd"),
 )
 
 
@@ -67,12 +73,17 @@ def reference(points, initial, iterations):
 
 
 def build():
+    if not RUSTC.exists():
+        raise SystemExit("Rust is missing. Run ./scripts/study-env install --locked -e rust")
     binaries = ROOT / "build" / "kmeans"
     binaries.mkdir(parents=True, exist_ok=True)
     subprocess.run(["go", "build", "-trimpath", "-o", str(binaries / "go"), str(HERE / "go_driver.go")],
                    check=True)
     subprocess.run(["mojo", "build", "-O3", "--fp-mode", "contract=off", str(HERE / "mojo_driver.mojo"),
                     "-o", str(binaries / "mojo")], check=True)
+    # Mojo targets the host CPU by default, so Rust does too. rustc never contracts FP operations.
+    subprocess.run([str(RUSTC), "--edition", "2024", *RUST_FLAGS, "-C", f"linker={os.environ['CC']}",
+                    str(HERE / "rust_driver.rs"), "-o", str(binaries / "rust")], check=True)
     return binaries
 
 
@@ -162,6 +173,8 @@ def main():
                     python=sys.version, numpy=np.__version__,
                     go=subprocess.check_output(["go", "version"], text=True).strip(),
                     mojo=subprocess.check_output(["mojo", "--version"], text=True).strip(),
+                    rust=subprocess.check_output([str(RUSTC), "--version"], text=True).strip(),
+                    rust_flags=RUST_FLAGS,
                     order_seed=81, command=os.environ.get("STUDY_INVOCATION"), minimum_block_ns=MINIMUM_BLOCK_NS,
                     lock_sha256=digest(ROOT / "pixi.lock"),
                     sources={path.name: digest(path) for path in sorted(HERE.iterdir()) if path.is_file()})
@@ -174,7 +187,9 @@ def main():
             expected = reference(points, initial, args.iterations)
             fixture_hash = digest(fixture)
             for number in range(trials):
-                order = list(VARIANTS)
+                # Rust SIMD uses NEON intrinsics. Reports still cover it on any host.
+                order = [variant for variant in VARIANTS if variant[0] != "Rust SIMD"
+                         or platform.machine() in ("arm64", "aarch64")]
                 rng.shuffle(order)
                 for position, variant in enumerate(order):
                     state = directory / "current-model.bin"

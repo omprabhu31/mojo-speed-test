@@ -1,0 +1,350 @@
+{
+  "per_seed": [
+    {
+      "seed": 17,
+      "variant": "Python scalar",
+      "median_ms_per_iteration": 37.178922131250005,
+      "minimum_block_ms": 2849.558875,
+      "trials": 10,
+      "speedup": 1.0,
+      "interval_95": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "seed": 17,
+      "variant": "Go scalar",
+      "median_ms_per_iteration": 0.68933568125,
+      "minimum_block_ms": 53.985208,
+      "trials": 10,
+      "speedup": 53.91041882416461,
+      "interval_95": [
+        53.220989375719924,
+        56.212807966361446
+      ]
+    },
+    {
+      "seed": 17,
+      "variant": "Mojo scalar",
+      "median_ms_per_iteration": 0.46059375,
+      "minimum_block_ms": 35.912,
+      "trials": 10,
+      "speedup": 80.63524355570428,
+      "interval_95": [
+        79.02077343687024,
+        84.29183576195015
+      ]
+    },
+    {
+      "seed": 17,
+      "variant": "Rust scalar",
+      "median_ms_per_iteration": 0.27778515625,
+      "minimum_block_ms": 21.571291,
+      "trials": 10,
+      "speedup": 134.75889200443456,
+      "interval_95": [
+        127.10846672138294,
+        135.54707496177602
+      ]
+    },
+    {
+      "seed": 17,
+      "variant": "Go unrolled",
+      "median_ms_per_iteration": 0.57862239375,
+      "minimum_block_ms": 45.38725,
+      "trials": 10,
+      "speedup": 64.11462776124172,
+      "interval_95": [
+        62.97893320308985,
+        65.75341707976844
+      ]
+    },
+    {
+      "seed": 17,
+      "variant": "Rust unrolled",
+      "median_ms_per_iteration": 0.30711145624999997,
+      "minimum_block_ms": 24.111458,
+      "trials": 10,
+      "speedup": 120.02395552786348,
+      "interval_95": [
+        119.22860505256966,
+        123.92161189297113
+      ]
+    },
+    {
+      "seed": 17,
+      "variant": "Mojo SIMD",
+      "median_ms_per_iteration": 0.192825,
+      "minimum_block_ms": 15.043,
+      "trials": 10,
+      "speedup": 192.87231491510747,
+      "interval_95": [
+        189.40659013331617,
+        197.71448306359702
+      ]
+    },
+    {
+      "seed": 17,
+      "variant": "Rust SIMD",
+      "median_ms_per_iteration": 0.17043411875,
+      "minimum_block_ms": 13.36625,
+      "trials": 10,
+      "speedup": 218.16535576097428,
+      "interval_95": [
+        215.01161270000796,
+        226.23312055637953
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "Python scalar",
+      "median_ms_per_iteration": 37.701309375,
+      "minimum_block_ms": 2907.179209,
+      "trials": 10,
+      "speedup": 1.0,
+      "interval_95": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "Go scalar",
+      "median_ms_per_iteration": 0.6573164,
+      "minimum_block_ms": 51.276,
+      "trials": 10,
+      "speedup": 57.49088276758661,
+      "interval_95": [
+        55.48563693521733,
+        58.00256122250838
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "Mojo scalar",
+      "median_ms_per_iteration": 0.468625,
+      "minimum_block_ms": 36.42,
+      "trials": 10,
+      "speedup": 80.06257639502485,
+      "interval_95": [
+        76.87210750625013,
+        82.36450776523584
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "Rust scalar",
+      "median_ms_per_iteration": 0.275032025,
+      "minimum_block_ms": 21.701125,
+      "trials": 10,
+      "speedup": 135.09268942409568,
+      "interval_95": [
+        133.05411352826425,
+        137.59428352172276
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "Go unrolled",
+      "median_ms_per_iteration": 0.5747164,
+      "minimum_block_ms": 44.301334,
+      "trials": 10,
+      "speedup": 65.69966113663459,
+      "interval_95": [
+        64.80603209940092,
+        67.53359131144428
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "Rust unrolled",
+      "median_ms_per_iteration": 0.30894974375,
+      "minimum_block_ms": 24.076125,
+      "trials": 10,
+      "speedup": 121.66201697195397,
+      "interval_95": [
+        116.24080581314647,
+        124.66304738778447
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "Mojo SIMD",
+      "median_ms_per_iteration": 0.19524375,
+      "minimum_block_ms": 15.164,
+      "trials": 10,
+      "speedup": 191.67180493641234,
+      "interval_95": [
+        185.50447319229554,
+        196.02983048057934
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "Rust SIMD",
+      "median_ms_per_iteration": 0.17010859375,
+      "minimum_block_ms": 13.396125,
+      "trials": 10,
+      "speedup": 221.16511687292802,
+      "interval_95": [
+        215.73052144642992,
+        224.51990883146868
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "Python scalar",
+      "median_ms_per_iteration": 40.340344012500005,
+      "minimum_block_ms": 2924.853542,
+      "trials": 10,
+      "speedup": 1.0,
+      "interval_95": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "Go scalar",
+      "median_ms_per_iteration": 0.678134375,
+      "minimum_block_ms": 50.741666,
+      "trials": 10,
+      "speedup": 58.64818942229443,
+      "interval_95": [
+        56.436617544019555,
+        61.66212361126589
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "Mojo scalar",
+      "median_ms_per_iteration": 0.4753375,
+      "minimum_block_ms": 36.601,
+      "trials": 10,
+      "speedup": 82.23444848917417,
+      "interval_95": [
+        80.18820268459615,
+        87.16628202774645
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "Rust scalar",
+      "median_ms_per_iteration": 0.2830421875,
+      "minimum_block_ms": 21.832459,
+      "trials": 10,
+      "speedup": 138.65152932873113,
+      "interval_95": [
+        133.21572965933498,
+        147.81006250204652
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "Go unrolled",
+      "median_ms_per_iteration": 0.61581614375,
+      "minimum_block_ms": 44.33525,
+      "trials": 10,
+      "speedup": 65.91287614517205,
+      "interval_95": [
+        64.85402193005632,
+        68.00595394638998
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "Rust unrolled",
+      "median_ms_per_iteration": 0.31771900625,
+      "minimum_block_ms": 24.316334,
+      "trials": 10,
+      "speedup": 125.51767692117596,
+      "interval_95": [
+        119.77043388361984,
+        134.08331207999808
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "Mojo SIMD",
+      "median_ms_per_iteration": 0.20900625,
+      "minimum_block_ms": 15.244,
+      "trials": 10,
+      "speedup": 192.30905284582767,
+      "interval_95": [
+        175.57937035484395,
+        207.8710104383198
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "Rust SIMD",
+      "median_ms_per_iteration": 0.18585260625000002,
+      "minimum_block_ms": 13.557625,
+      "trials": 10,
+      "speedup": 214.90923397159983,
+      "interval_95": [
+        213.11730478955718,
+        224.48504429360457
+      ]
+    }
+  ],
+  "across_seeds": {
+    "Python scalar": {
+      "speedup": 1.0,
+      "range": [
+        1.0,
+        1.0
+      ]
+    },
+    "Go scalar": {
+      "speedup": 57.49088276758661,
+      "range": [
+        53.91041882416461,
+        58.64818942229443
+      ]
+    },
+    "Mojo scalar": {
+      "speedup": 80.63524355570428,
+      "range": [
+        80.06257639502485,
+        82.23444848917417
+      ]
+    },
+    "Rust scalar": {
+      "speedup": 135.09268942409568,
+      "range": [
+        134.75889200443456,
+        138.65152932873113
+      ]
+    },
+    "Go unrolled": {
+      "speedup": 65.69966113663459,
+      "range": [
+        64.11462776124172,
+        65.91287614517205
+      ]
+    },
+    "Rust unrolled": {
+      "speedup": 121.66201697195397,
+      "range": [
+        120.02395552786348,
+        125.51767692117596
+      ]
+    },
+    "Mojo SIMD": {
+      "speedup": 192.30905284582767,
+      "range": [
+        191.67180493641234,
+        192.87231491510747
+      ]
+    },
+    "Rust SIMD": {
+      "speedup": 218.16535576097428,
+      "range": [
+        214.90923397159983,
+        221.16511687292802
+      ]
+    }
+  }
+}

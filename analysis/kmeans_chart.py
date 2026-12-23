@@ -12,7 +12,7 @@ def render(summary, metadata):
     for row in summary["per_seed"]:
         if "speedup" in row:
             groups.setdefault(row["variant"], []).append(row["median_ms_per_iteration"])
-    if len(groups) != 5 or any(len(group) != len(metadata["seeds"]) for group in groups.values()):
+    if not groups or groups.keys() != summary["across_seeds"].keys() or any(len(group) != len(metadata["seeds"]) for group in groups.values()):
         raise ValueError("expected a qualified result for every variant and seed")
     values = [(variant, statistics.median(group)) for variant, group in groups.items()]
     low = math.floor(math.log10(min(value for _, value in values)))
@@ -24,7 +24,8 @@ def render(summary, metadata):
     for variant, median in values:
         position = 100 * (math.log10(median) - low) / (high - low)
         color = ("1,steelblue" if variant.startswith("Python") else
-                 "2,seagreen" if variant.startswith("Go") else "3,chocolate")
+                 "2,seagreen" if variant.startswith("Go") else
+                 "4,slateblue" if variant.startswith("Rust") else "3,chocolate")
         theme, fallback = color.split(",")
         markers.append(
             f'<li><span>{html.escape(variant)}</span><span class="track" aria-hidden="true">'

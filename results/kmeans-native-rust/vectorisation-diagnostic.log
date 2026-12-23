@@ -1,0 +1,40 @@
+default scalar {"elapsed_ns": 22137791}
+default scalar {"elapsed_ns": 22233500}
+default scalar {"elapsed_ns": 22299333}
+default scalar {"elapsed_ns": 22517250}
+default scalar {"elapsed_ns": 22854459}
+default simd {"elapsed_ns": 13561375}
+default simd {"elapsed_ns": 13748667}
+default simd {"elapsed_ns": 13781583}
+default simd {"elapsed_ns": 14266500}
+default simd {"elapsed_ns": 14621416}
+default unroll {"elapsed_ns": 24806875}
+default unroll {"elapsed_ns": 24890125}
+default unroll {"elapsed_ns": 24905792}
+default unroll {"elapsed_ns": 25213625}
+default unroll {"elapsed_ns": 27250209}
+mojo scalar {"elapsed_ns": 36886000 }
+mojo scalar {"elapsed_ns": 36902000 }
+mojo scalar {"elapsed_ns": 37059000 }
+mojo scalar {"elapsed_ns": 37246000 }
+mojo scalar {"elapsed_ns": 38406000 }
+mojo simd {"elapsed_ns": 15391000 }
+mojo simd {"elapsed_ns": 15470000 }
+mojo simd {"elapsed_ns": 15496000 }
+mojo simd {"elapsed_ns": 15644000 }
+mojo simd {"elapsed_ns": 16169000 }
+novec scalar {"elapsed_ns": 34933583}
+novec scalar {"elapsed_ns": 35208875}
+novec scalar {"elapsed_ns": 35241625}
+novec scalar {"elapsed_ns": 36139416}
+novec scalar {"elapsed_ns": 36294667}
+novec simd {"elapsed_ns": 14143750}
+novec simd {"elapsed_ns": 14157958}
+novec simd {"elapsed_ns": 14240417}
+novec simd {"elapsed_ns": 14252416}
+novec simd {"elapsed_ns": 14361875}
+novec unroll {"elapsed_ns": 14796667}
+novec unroll {"elapsed_ns": 14884875}
+novec unroll {"elapsed_ns": 14942875}
+novec unroll {"elapsed_ns": 14955458}
+novec unroll {"elapsed_ns": 16421834}
