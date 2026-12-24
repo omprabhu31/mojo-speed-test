@@ -53,9 +53,9 @@ def assignment(mode):
         return numpy_broadcast
     if mode == "numpy-blas":
         return numpy_blas
-    if mode == "mojo":
+    if mode in ("mojo", "mojo-full"):
         import kmeans_step
-        return kmeans_step.assign
+        return kmeans_step.assign if mode == "mojo" else kmeans_step.assign_full_simd
     import numba
     if mode == "numba":
         return numba.njit(loops)

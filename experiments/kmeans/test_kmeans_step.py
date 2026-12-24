@@ -23,9 +23,9 @@ def read_only(array):
     return array
 
 
-def main():
+def check(assign):
     actual, expected = arrays(), arrays()
-    kmeans_step.assign(*actual.values())
+    assign(*actual.values())
     numpy_broadcast(*expected.values())
     for name in actual:
         np.testing.assert_allclose(actual[name], expected[name], rtol=1e-13, atol=1e-13, err_msg=name)
@@ -44,11 +44,16 @@ def main():
         inputs = arrays()
         inputs[name] = change(inputs[name])
         try:
-            kmeans_step.assign(*inputs.values())
+            assign(*inputs.values())
         except Exception:
             continue
         raise AssertionError(f"case {number}: invalid {name} was accepted")
-    print(f"Mojo extension matches NumPy and rejects {len(rejected)} invalid inputs")
+    print(f"{assign.__name__} matches NumPy and rejects {len(rejected)} invalid inputs")
+
+
+def main():
+    check(kmeans_step.assign)
+    check(kmeans_step.assign_full_simd)
 
 
 if __name__ == "__main__":

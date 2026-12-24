@@ -1,4 +1,5 @@
 """Python extension holding the k-means assignment step from the native Mojo SIMD driver."""
+from kernels import add_point, squared_distance
 from std.os import abort
 from std.python import Python, PythonObject
 from std.python.bindings import PythonModuleBuilder
@@ -28,7 +29,7 @@ def checked_address(
         raise Error(name, " must be aligned")
     return address
 
-def assign(
+def assign[width: Int, totals_width: Int](
     points: PythonObject, centers: PythonObject, sums: PythonObject, counts: PythonObject,
     labels: PythonObject
 ) raises -> PythonObject:
@@ -39,8 +40,8 @@ def assign(
     var n = len(points)
     var k = len(centers)
     var d = Int(py=points.shape[1]) if n else 0
-    if n == 0 or k == 0 or d == 0 or d % 4 != 0:
-        raise Error("expected points, centers and a feature count that is a multiple of four")
+    if n == 0 or k == 0 or d == 0 or d % width != 0 or d % totals_width != 0:
+        raise Error("expected points, centers and a feature count that is a multiple of the SIMD width")
     # NumPy owns these buffers and the Python caller keeps them alive for the whole call.
     var point_data = ImmPointer[Float64, ImmUntrackedOrigin](
         unsafe_from_address=checked_address(points, "points", "<f8", n, d, False))
@@ -57,27 +58,21 @@ def assign(
         var closest = Float64(1e300)
         var best = 0
         for j in range(k):
-            var center = center_data.unsafe_offset(j * d)
-            var lanes = SIMD[.float64, 4](0)
-            for dim in range(0, d, 4):
-                var delta = point.unsafe_load[width=4](dim) - center.unsafe_load[width=4](dim)
-                lanes += delta * delta
-            var distance = (lanes[0] + lanes[1]) + (lanes[2] + lanes[3])
+            var distance = squared_distance[width](point, center_data.unsafe_offset(j * d), d)
             if distance < closest:
                 best = j
                 closest = distance
         label_data.unsafe_offset(i)[] = Int32(best)
         count_data.unsafe_offset(best)[] += 1
-        var total = sum_data.unsafe_offset(best * d)
-        for dim in range(d):
-            total.unsafe_offset(dim)[] += point.unsafe_offset(dim)[]
+        add_point[totals_width](sum_data.unsafe_offset(best * d), point, d)
     return Python.none()
 
 @export
 def PyInit_kmeans_step() abi("C") -> PythonObject:
     try:
         var module = PythonModuleBuilder("kmeans_step")
-        module.def_function[assign]("assign")
+        module.def_function[assign[4, 1]]("assign")
+        module.def_function[assign[4, 4]]("assign_full_simd")
         return module.finalize()
     except error:
         abort(String("failed to create kmeans_step: ", error))

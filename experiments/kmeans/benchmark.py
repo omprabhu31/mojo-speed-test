@@ -32,11 +32,17 @@ VARIANTS = (
     ("Rust unrolled", "rust", "unroll"),
     ("Mojo SIMD", "mojo", "simd"),
     ("Rust SIMD", "rust", "simd"),
+    ("Mojo SIMD 8 lanes", "mojo", "simd8"),
+    ("Rust SIMD 8 lanes", "rust", "simd8"),
+    ("Mojo SIMD 16 lanes", "mojo", "simd16"),
+    ("Rust SIMD 16 lanes", "rust", "simd16"),
+    ("Mojo full SIMD", "mojo", "simd-full"),
     ("NumPy broadcast", "accelerated", "numpy"),
     ("NumPy BLAS", "accelerated", "numpy-blas"),
     ("Numba", "numba", "numba"),
     ("Numba reassociated", "numba", "numba-reassoc"),
     ("Python + Mojo SIMD", "accelerated", "mojo"),
+    ("Python + Mojo full SIMD", "accelerated", "mojo-full"),
 )
 
 
@@ -213,7 +219,7 @@ def main():
             fixture_hash = digest(fixture)
             for number in range(trials):
                 # Rust SIMD uses NEON intrinsics. Reports still cover it on any host.
-                order = [variant for variant in VARIANTS if variant[0] != "Rust SIMD"
+                order = [variant for variant in VARIANTS if not variant[0].startswith("Rust SIMD")
                          or platform.machine() in ("arm64", "aarch64")]
                 rng.shuffle(order)
                 for position, variant in enumerate(order):

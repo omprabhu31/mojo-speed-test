@@ -1,0 +1,841 @@
+{
+  "per_seed": [
+    {
+      "seed": 17,
+      "variant": "Python scalar",
+      "median_ms_per_iteration": 575.8946248999999,
+      "minimum_block_ms": 2832.947333,
+      "trials": 10,
+      "speedup": 1.0,
+      "interval_95": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "seed": 17,
+      "variant": "Go scalar",
+      "median_ms_per_iteration": 9.747204199999999,
+      "minimum_block_ms": 48.545083,
+      "trials": 10,
+      "speedup": 59.03566235781861,
+      "interval_95": [
+        58.43117015016859,
+        59.45104667326662
+      ]
+    },
+    {
+      "seed": 17,
+      "variant": "Mojo scalar",
+      "median_ms_per_iteration": 7.2343,
+      "minimum_block_ms": 36.035,
+      "trials": 10,
+      "speedup": 79.7656502173001,
+      "interval_95": [
+        78.6847667311412,
+        80.06826157842379
+      ]
+    },
+    {
+      "seed": 17,
+      "variant": "Rust scalar",
+      "median_ms_per_iteration": 4.317500099999999,
+      "minimum_block_ms": 21.531167,
+      "trials": 10,
+      "speedup": 133.34676301087075,
+      "interval_95": [
+        131.76908184010716,
+        133.8732503689995
+      ]
+    },
+    {
+      "seed": 17,
+      "variant": "Go unrolled",
+      "median_ms_per_iteration": 8.5798833,
+      "minimum_block_ms": 42.823917,
+      "trials": 10,
+      "speedup": 67.14281771199396,
+      "interval_95": [
+        66.213114295104,
+        67.5085806307494
+      ]
+    },
+    {
+      "seed": 17,
+      "variant": "Rust unrolled",
+      "median_ms_per_iteration": 4.8263834,
+      "minimum_block_ms": 24.01925,
+      "trials": 10,
+      "speedup": 119.36123847905696,
+      "interval_95": [
+        117.8609776688779,
+        119.95311829639172
+      ]
+    },
+    {
+      "seed": 17,
+      "variant": "Mojo SIMD",
+      "median_ms_per_iteration": 3.052,
+      "minimum_block_ms": 15.106,
+      "trials": 10,
+      "speedup": 188.62646032120227,
+      "interval_95": [
+        186.48317054049545,
+        189.86031026577626
+      ]
+    },
+    {
+      "seed": 17,
+      "variant": "Rust SIMD",
+      "median_ms_per_iteration": 2.7105333,
+      "minimum_block_ms": 13.475333,
+      "trials": 10,
+      "speedup": 210.8489398229474,
+      "interval_95": [
+        208.16572601843944,
+        213.32815419106896
+      ]
+    },
+    {
+      "seed": 17,
+      "variant": "Mojo SIMD 8 lanes",
+      "median_ms_per_iteration": 3.0612,
+      "minimum_block_ms": 15.147,
+      "trials": 10,
+      "speedup": 186.60839051194088,
+      "interval_95": [
+        184.91979536700313,
+        189.37439535421885
+      ]
+    },
+    {
+      "seed": 17,
+      "variant": "Rust SIMD 8 lanes",
+      "median_ms_per_iteration": 2.7015957999999998,
+      "minimum_block_ms": 13.43475,
+      "trials": 10,
+      "speedup": 212.17639375202853,
+      "interval_95": [
+        210.57202058751477,
+        213.9859446872323
+      ]
+    },
+    {
+      "seed": 17,
+      "variant": "Mojo SIMD 16 lanes",
+      "median_ms_per_iteration": 3.2454,
+      "minimum_block_ms": 16.104,
+      "trials": 10,
+      "speedup": 176.99945174646768,
+      "interval_95": [
+        175.10482953978942,
+        178.32991804890156
+      ]
+    },
+    {
+      "seed": 17,
+      "variant": "Rust SIMD 16 lanes",
+      "median_ms_per_iteration": 2.840975,
+      "minimum_block_ms": 14.146666,
+      "trials": 10,
+      "speedup": 203.2211221113222,
+      "interval_95": [
+        200.67429143011495,
+        203.88396340169479
+      ]
+    },
+    {
+      "seed": 17,
+      "variant": "Mojo full SIMD",
+      "median_ms_per_iteration": 2.7957,
+      "minimum_block_ms": 13.896,
+      "trials": 10,
+      "speedup": 205.01724044524576,
+      "interval_95": [
+        203.1475604034046,
+        206.75581590082265
+      ]
+    },
+    {
+      "seed": 17,
+      "variant": "NumPy broadcast",
+      "median_ms_per_iteration": 53.157883299999995,
+      "minimum_block_ms": 262.310792,
+      "trials": 10,
+      "median_prepare_ms": 53.950792,
+      "speedup": 10.696334658436067,
+      "interval_95": [
+        10.576321529736353,
+        10.960656215401091
+      ]
+    },
+    {
+      "seed": 17,
+      "variant": "NumPy BLAS",
+      "median_ms_per_iteration": 4.0374542,
+      "minimum_block_ms": 19.810125,
+      "trials": 10,
+      "median_prepare_ms": 4.4479585,
+      "speedup": 142.13194098253405,
+      "interval_95": [
+        140.96778211757848,
+        144.32470393067797
+      ]
+    },
+    {
+      "seed": 17,
+      "variant": "Numba",
+      "median_ms_per_iteration": 4.3395875,
+      "minimum_block_ms": 21.653458,
+      "trials": 10,
+      "median_prepare_ms": 155.116416,
+      "speedup": 132.50423989380943,
+      "interval_95": [
+        130.95361524415637,
+        133.3899552495399
+      ]
+    },
+    {
+      "seed": 17,
+      "variant": "Numba reassociated",
+      "median_ms_per_iteration": 2.7008541,
+      "minimum_block_ms": 13.455833,
+      "trials": 10,
+      "median_prepare_ms": 153.8694585,
+      "speedup": 213.07148255188173,
+      "interval_95": [
+        210.5428848820938,
+        214.58620915212066
+      ]
+    },
+    {
+      "seed": 17,
+      "variant": "Python + Mojo SIMD",
+      "median_ms_per_iteration": 3.0908374,
+      "minimum_block_ms": 15.324208,
+      "trials": 10,
+      "median_prepare_ms": 25.494,
+      "speedup": 186.04175705636084,
+      "interval_95": [
+        184.04624007122965,
+        187.7742651709393
+      ]
+    },
+    {
+      "seed": 17,
+      "variant": "Python + Mojo full SIMD",
+      "median_ms_per_iteration": 2.8228417,
+      "minimum_block_ms": 14.043291,
+      "trials": 10,
+      "median_prepare_ms": 25.2205625,
+      "speedup": 203.81095044805886,
+      "interval_95": [
+        201.5544680210081,
+        204.69303145680678
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "Python scalar",
+      "median_ms_per_iteration": 573.86045,
+      "minimum_block_ms": 2821.499625,
+      "trials": 10,
+      "speedup": 1.0,
+      "interval_95": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "Go scalar",
+      "median_ms_per_iteration": 10.0870166,
+      "minimum_block_ms": 50.309,
+      "trials": 10,
+      "speedup": 56.79829966478789,
+      "interval_95": [
+        55.92720690988018,
+        57.2762545019446
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "Mojo scalar",
+      "median_ms_per_iteration": 7.2275,
+      "minimum_block_ms": 36.007,
+      "trials": 10,
+      "speedup": 79.38649486837551,
+      "interval_95": [
+        78.06273862881807,
+        79.97010967837377
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "Rust scalar",
+      "median_ms_per_iteration": 4.323695799999999,
+      "minimum_block_ms": 21.572084,
+      "trials": 10,
+      "speedup": 132.6123183721177,
+      "interval_95": [
+        130.5759634924039,
+        133.8268262478411
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "Go unrolled",
+      "median_ms_per_iteration": 8.7612125,
+      "minimum_block_ms": 43.740958,
+      "trials": 10,
+      "speedup": 65.50004257843162,
+      "interval_95": [
+        64.45931772959483,
+        66.00421923972125
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "Rust unrolled",
+      "median_ms_per_iteration": 4.8142667,
+      "minimum_block_ms": 24.015291,
+      "trials": 10,
+      "speedup": 118.76642603152415,
+      "interval_95": [
+        117.54729505864556,
+        119.95739517413504
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "Mojo SIMD",
+      "median_ms_per_iteration": 3.0466,
+      "minimum_block_ms": 15.105,
+      "trials": 10,
+      "speedup": 188.2380701431755,
+      "interval_95": [
+        186.33599425439175,
+        189.59357320552766
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "Rust SIMD",
+      "median_ms_per_iteration": 2.7038125,
+      "minimum_block_ms": 13.479209,
+      "trials": 10,
+      "speedup": 211.1928946546665,
+      "interval_95": [
+        208.97409926832248,
+        213.2005461808855
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "Mojo SIMD 8 lanes",
+      "median_ms_per_iteration": 3.0656,
+      "minimum_block_ms": 15.158,
+      "trials": 10,
+      "speedup": 186.7209127289568,
+      "interval_95": [
+        184.60479095786442,
+        188.9347250375989
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "Rust SIMD 8 lanes",
+      "median_ms_per_iteration": 2.6932167000000002,
+      "minimum_block_ms": 13.414292,
+      "trials": 10,
+      "speedup": 211.51123350622345,
+      "interval_95": [
+        209.7449800147645,
+        213.87627536583864
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "Mojo SIMD 16 lanes",
+      "median_ms_per_iteration": 3.23,
+      "minimum_block_ms": 16.03,
+      "trials": 10,
+      "speedup": 176.3520177557431,
+      "interval_95": [
+        174.5666808859193,
+        179.72711859133898
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "Rust SIMD 16 lanes",
+      "median_ms_per_iteration": 2.8379666,
+      "minimum_block_ms": 14.113292,
+      "trials": 10,
+      "speedup": 202.04883858670678,
+      "interval_95": [
+        198.63886597503395,
+        204.0577986350491
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "Mojo full SIMD",
+      "median_ms_per_iteration": 2.7908,
+      "minimum_block_ms": 13.829,
+      "trials": 10,
+      "speedup": 204.62919191856975,
+      "interval_95": [
+        203.36458954961302,
+        207.85414616147614
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "NumPy broadcast",
+      "median_ms_per_iteration": 53.3451333,
+      "minimum_block_ms": 254.585125,
+      "trials": 10,
+      "median_prepare_ms": 53.3175,
+      "speedup": 10.769712794983377,
+      "interval_95": [
+        10.229119236702086,
+        10.998617778772413
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "NumPy BLAS",
+      "median_ms_per_iteration": 4.0433832999999995,
+      "minimum_block_ms": 19.619708,
+      "trials": 10,
+      "median_prepare_ms": 4.314,
+      "speedup": 141.09785790797372,
+      "interval_95": [
+        138.21417260098895,
+        144.22116420216693
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "Numba",
+      "median_ms_per_iteration": 4.348175,
+      "minimum_block_ms": 21.65325,
+      "trials": 10,
+      "median_prepare_ms": 154.4576665,
+      "speedup": 131.10977930085983,
+      "interval_95": [
+        129.83499397914363,
+        133.080290247989
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "Numba reassociated",
+      "median_ms_per_iteration": 2.7068292,
+      "minimum_block_ms": 13.466,
+      "trials": 10,
+      "median_prepare_ms": 153.852208,
+      "speedup": 210.8197684746893,
+      "interval_95": [
+        208.49833980875508,
+        213.7024825553486
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "Python + Mojo SIMD",
+      "median_ms_per_iteration": 3.0938125,
+      "minimum_block_ms": 15.338458,
+      "trials": 10,
+      "median_prepare_ms": 25.432979,
+      "speedup": 185.217478228513,
+      "interval_95": [
+        182.80050560570567,
+        187.4267564917117
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "Python + Mojo full SIMD",
+      "median_ms_per_iteration": 2.8380208,
+      "minimum_block_ms": 14.06825,
+      "trials": 10,
+      "median_prepare_ms": 25.095187,
+      "speedup": 203.0043017617224,
+      "interval_95": [
+        199.1739232080439,
+        204.5671709329666
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "Python scalar",
+      "median_ms_per_iteration": 571.2154709,
+      "minimum_block_ms": 2827.738167,
+      "trials": 10,
+      "speedup": 1.0,
+      "interval_95": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "Go scalar",
+      "median_ms_per_iteration": 10.2634625,
+      "minimum_block_ms": 51.209333,
+      "trials": 10,
+      "speedup": 55.66698587066551,
+      "interval_95": [
+        55.26037787465035,
+        56.46650991197284
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "Mojo scalar",
+      "median_ms_per_iteration": 7.228,
+      "minimum_block_ms": 36.004,
+      "trials": 10,
+      "speedup": 79.05019545376686,
+      "interval_95": [
+        78.31517978243419,
+        80.09185013264326
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "Rust scalar",
+      "median_ms_per_iteration": 4.3200125,
+      "minimum_block_ms": 21.479875,
+      "trials": 10,
+      "speedup": 132.15007745488504,
+      "interval_95": [
+        131.2538426286879,
+        133.60674696809536
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "Go unrolled",
+      "median_ms_per_iteration": 8.8444918,
+      "minimum_block_ms": 44.075916,
+      "trials": 10,
+      "speedup": 64.57728317618651,
+      "interval_95": [
+        64.0052140066328,
+        65.52631425864868
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "Rust unrolled",
+      "median_ms_per_iteration": 4.8071959,
+      "minimum_block_ms": 24.017625,
+      "trials": 10,
+      "speedup": 118.43865656563995,
+      "interval_95": [
+        117.82733796864916,
+        120.57944795255
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "Mojo SIMD",
+      "median_ms_per_iteration": 3.0468,
+      "minimum_block_ms": 15.141,
+      "trials": 10,
+      "speedup": 186.9940820176613,
+      "interval_95": [
+        186.17485046400287,
+        190.82945493573698
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "Rust SIMD",
+      "median_ms_per_iteration": 2.7055333999999998,
+      "minimum_block_ms": 13.458375,
+      "trials": 10,
+      "speedup": 211.2920104663433,
+      "interval_95": [
+        208.39465019067646,
+        214.04633053342104
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "Mojo SIMD 8 lanes",
+      "median_ms_per_iteration": 3.0722,
+      "minimum_block_ms": 15.179,
+      "trials": 10,
+      "speedup": 186.707636847151,
+      "interval_95": [
+        183.68522617124395,
+        189.5763622203063
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "Rust SIMD 8 lanes",
+      "median_ms_per_iteration": 2.694075,
+      "minimum_block_ms": 13.381792,
+      "trials": 10,
+      "speedup": 212.1049381552824,
+      "interval_95": [
+        210.46479372549553,
+        215.7445734816713
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "Mojo SIMD 16 lanes",
+      "median_ms_per_iteration": 3.2351,
+      "minimum_block_ms": 16.106,
+      "trials": 10,
+      "speedup": 176.47258054880027,
+      "interval_95": [
+        175.00685900686415,
+        179.13841259868084
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "Rust SIMD 16 lanes",
+      "median_ms_per_iteration": 2.8326959,
+      "minimum_block_ms": 14.104625,
+      "trials": 10,
+      "speedup": 201.48185300992023,
+      "interval_95": [
+        199.7895612196864,
+        205.2046191450814
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "Mojo full SIMD",
+      "median_ms_per_iteration": 2.7793,
+      "minimum_block_ms": 13.825,
+      "trials": 10,
+      "speedup": 204.7679298033491,
+      "interval_95": [
+        202.10835812850706,
+        208.4982486085574
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "NumPy broadcast",
+      "median_ms_per_iteration": 51.934054200000006,
+      "minimum_block_ms": 254.276875,
+      "trials": 10,
+      "median_prepare_ms": 51.7879585,
+      "speedup": 11.03086078557002,
+      "interval_95": [
+        10.925965129065352,
+        11.153395703967089
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "NumPy BLAS",
+      "median_ms_per_iteration": 3.9847666,
+      "minimum_block_ms": 19.722625,
+      "trials": 10,
+      "median_prepare_ms": 4.304708,
+      "speedup": 143.47916576481742,
+      "interval_95": [
+        141.98254752209752,
+        145.81660587089067
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "Numba",
+      "median_ms_per_iteration": 4.3449375,
+      "minimum_block_ms": 21.590541,
+      "trials": 10,
+      "median_prepare_ms": 154.4339585,
+      "speedup": 131.56147080105998,
+      "interval_95": [
+        130.30757929897902,
+        133.2275947434528
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "Numba reassociated",
+      "median_ms_per_iteration": 2.6997332999999997,
+      "minimum_block_ms": 13.458167,
+      "trials": 10,
+      "median_prepare_ms": 153.2989585,
+      "speedup": 211.228115833721,
+      "interval_95": [
+        209.53970685396547,
+        214.1189780185859
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "Python + Mojo SIMD",
+      "median_ms_per_iteration": 3.0901457999999997,
+      "minimum_block_ms": 15.256458,
+      "trials": 10,
+      "median_prepare_ms": 25.3699795,
+      "speedup": 184.51446679085444,
+      "interval_95": [
+        182.9161084448828,
+        189.18651032309174
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "Python + Mojo full SIMD",
+      "median_ms_per_iteration": 2.8384292,
+      "minimum_block_ms": 14.130834,
+      "trials": 10,
+      "median_prepare_ms": 24.9542915,
+      "speedup": 201.23149326013828,
+      "interval_95": [
+        199.38781791121013,
+        204.07773246526835
+      ]
+    }
+  ],
+  "across_seeds": {
+    "Python scalar": {
+      "speedup": 1.0,
+      "range": [
+        1.0,
+        1.0
+      ]
+    },
+    "Go scalar": {
+      "speedup": 56.79829966478789,
+      "range": [
+        55.66698587066551,
+        59.03566235781861
+      ]
+    },
+    "Mojo scalar": {
+      "speedup": 79.38649486837551,
+      "range": [
+        79.05019545376686,
+        79.7656502173001
+      ]
+    },
+    "Rust scalar": {
+      "speedup": 132.6123183721177,
+      "range": [
+        132.15007745488504,
+        133.34676301087075
+      ]
+    },
+    "Go unrolled": {
+      "speedup": 65.50004257843162,
+      "range": [
+        64.57728317618651,
+        67.14281771199396
+      ]
+    },
+    "Rust unrolled": {
+      "speedup": 118.76642603152415,
+      "range": [
+        118.43865656563995,
+        119.36123847905696
+      ]
+    },
+    "Mojo SIMD": {
+      "speedup": 188.2380701431755,
+      "range": [
+        186.9940820176613,
+        188.62646032120227
+      ]
+    },
+    "Rust SIMD": {
+      "speedup": 211.1928946546665,
+      "range": [
+        210.8489398229474,
+        211.2920104663433
+      ]
+    },
+    "Mojo SIMD 8 lanes": {
+      "speedup": 186.707636847151,
+      "range": [
+        186.60839051194088,
+        186.7209127289568
+      ]
+    },
+    "Rust SIMD 8 lanes": {
+      "speedup": 212.1049381552824,
+      "range": [
+        211.51123350622345,
+        212.17639375202853
+      ]
+    },
+    "Mojo SIMD 16 lanes": {
+      "speedup": 176.47258054880027,
+      "range": [
+        176.3520177557431,
+        176.99945174646768
+      ]
+    },
+    "Rust SIMD 16 lanes": {
+      "speedup": 202.04883858670678,
+      "range": [
+        201.48185300992023,
+        203.2211221113222
+      ]
+    },
+    "Mojo full SIMD": {
+      "speedup": 204.7679298033491,
+      "range": [
+        204.62919191856975,
+        205.01724044524576
+      ]
+    },
+    "NumPy broadcast": {
+      "speedup": 10.769712794983377,
+      "range": [
+        10.696334658436067,
+        11.03086078557002
+      ]
+    },
+    "NumPy BLAS": {
+      "speedup": 142.13194098253405,
+      "range": [
+        141.09785790797372,
+        143.47916576481742
+      ]
+    },
+    "Numba": {
+      "speedup": 131.56147080105998,
+      "range": [
+        131.10977930085983,
+        132.50423989380943
+      ]
+    },
+    "Numba reassociated": {
+      "speedup": 211.228115833721,
+      "range": [
+        210.8197684746893,
+        213.07148255188173
+      ]
+    },
+    "Python + Mojo SIMD": {
+      "speedup": 185.217478228513,
+      "range": [
+        184.51446679085444,
+        186.04175705636084
+      ]
+    },
+    "Python + Mojo full SIMD": {
+      "speedup": 203.0043017617224,
+      "range": [
+        201.23149326013828,
+        203.81095044805886
+      ]
+    }
+  }
+}

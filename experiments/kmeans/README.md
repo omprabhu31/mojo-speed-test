@@ -14,8 +14,11 @@ Train 24 centroids on a fixed 2,048 × 32 FP64 fixture by default. The generator
 | Rust unrolled | Four interleaved FP64 accumulators in portable Rust |
 | Mojo SIMD | Four FP64 lanes with a horizontal reduction |
 | Rust SIMD | Four FP64 lanes in two NEON registers, using `std::arch` intrinsics (arm64 only) |
+| Mojo and Rust SIMD 8 lanes | The same loops with eight lanes |
+| Mojo and Rust SIMD 16 lanes | The same loops with sixteen lanes |
+| Mojo full SIMD | Mojo SIMD, with four lanes in the cluster totals as well |
 
-No driver in this table delegates the timed work to a numerical library. Point and centroid layouts are row-major in the fixture. The Go, Mojo and Rust scalar configurations use matched increasing-dimension reductions. The four-lane variants have matching reduction order. "Scalar" and "unrolled" describe the source code, not the instructions: compilers may vectorise either. Mojo and Rust both target the host CPU, and no driver uses fused multiply-add. All configurations perform a single-worker assignment and update. Compiler SIMD decisions and differences in implementation do not establish an inherent language ranking.
+No driver in this table delegates the timed work to a numerical library. Point and centroid layouts are row-major in the fixture. The Go, Mojo and Rust scalar configurations use matched increasing-dimension reductions. Variants with the same number of lanes have matching reduction order. "Scalar" and "unrolled" describe the source code, not the instructions: compilers may vectorise either. Mojo and Rust both target the host CPU, and no driver uses fused multiply-add. All configurations perform a single-worker assignment and update. Compiler SIMD decisions and differences in implementation do not establish an inherent language ranking.
 
 The independent NumPy reference verifies assignments, centroids and the training objective. Every measured process exports its final model after the timed region. Verify that model against the reference. Randomise variant order within each trial block and use ten fresh-process blocks per seed. Use seeds 17, 29 and 41. Pilot the fixed iteration count and require at least 10 ms per qualifying timing block. Report the scalar and tuned variants as distinct rows against the same Python baseline. Shared OpenBLAS and Metal experiments in the main study provide context for applications that delegate numerical work.
 
@@ -30,6 +33,7 @@ These configurations keep one Python program and replace only the assignment ste
 | Numba | The plain Python loops with `numba.njit` and strict arithmetic |
 | Numba reassociated | The same loops, allowing reordered additions (`reassoc`, `nsz`) but not fused multiply-add |
 | Python + Mojo SIMD | The native Mojo SIMD kernel, compiled ahead of time as a Python extension and called once per iteration |
+| Python + Mojo full SIMD | The native Mojo full SIMD kernel, called in the same way |
 
 All use one worker, with OpenBLAS and Numba limited to one thread. NumPy BLAS and Numba reassociated change the order of floating-point operations, and OpenBLAS chooses its own instructions, so they must match the reference within the same tolerances but need not be byte-identical. NumPy BLAS was chosen as the faster of the formulations tried before the study. The broadcast version shows the cost of the direct approach.
 
@@ -52,6 +56,14 @@ Numba has its own locked `numba` environment with the same Python and NumPy vers
 At `opt-level=3`, rustc 1.100.1 vectorises the subtractions and multiplications in the Rust scalar loop while keeping the additions in order. Mojo 1.3.0 compiles its scalar loop to scalar instructions. The Rust scalar row therefore includes a compiler optimisation that the Mojo scalar row does not. The same optimisation makes a poor choice on the Rust unrolled loop, which ends up with ordered scalar additions. Building `rust_driver.rs` with `-C no-vectorize-loops` removes both effects. Compare Rust SIMD with Mojo SIMD for the closest match in generated code.
 
 Rust has its own locked `rust` environment because the Rust and Mojo packages both install `lib/libLLVM.dylib`.
+
+## SIMD width and cluster totals
+
+The [first comparison with Numba](../../results/kmeans-leaving-python/report.md) fixed Mojo and Rust at four lanes, while Numba's compiler was free to choose. Its generated code for the reassociated variant uses eight lanes for the distances. The variants with 8 and 16 lanes test whether the width explains the difference.
+
+Each iteration also adds every point to its cluster total. These are independent additions, so vectorising them does not change the result. rustc and Numba vectorise that loop automatically, and Mojo 1.3.0 leaves it scalar. "Mojo full SIMD" writes it with explicit SIMD. The other Mojo variants keep the scalar loop, so their difference isolates this step.
+
+This variant was added after inspecting the generated code and timing trial versions on the seed 17 fixtures. Rewriting the distance loop's counter and its final reduction gave no clear benefit in those trials, so neither change is included. Rust's `algebraic_add` was left out because it also permits fused multiply-add, which rustc then used.
 
 ## Reproduce the comparison
 

@@ -55,22 +55,30 @@ fn unrolled_distance(a: &[f64], b: &[f64]) -> f64 {
     (lanes[0] + lanes[1]) + (lanes[2] + lanes[3])
 }
 
-/// The same four accumulators held explicitly in two NEON registers, as in the Mojo SIMD driver.
+/// Explicit accumulators in NEON registers of two lanes each, reduced in the same order as the Mojo
+/// SIMD driver. The caller checks that the feature count is a multiple of the lane count.
 #[cfg(target_arch = "aarch64")]
 #[inline(always)]
-fn simd_distance(a: &[f64], b: &[f64]) -> f64 {
+fn simd_distance<const REGISTERS: usize>(a: &[f64], b: &[f64]) -> f64 {
     use std::arch::aarch64::*;
-    // SAFETY: NEON is part of the aarch64 baseline, and each load reads two values inside a
-    // four-value chunk.
+    // SAFETY: NEON is part of the aarch64 baseline, and each load reads two values inside a chunk
+    // of two values per register.
     unsafe {
-        let (mut low, mut high) = (vdupq_n_f64(0.0), vdupq_n_f64(0.0));
-        for (x, y) in a.chunks_exact(4).zip(b.chunks_exact(4)) {
-            let d0 = vsubq_f64(vld1q_f64(x.as_ptr()), vld1q_f64(y.as_ptr()));
-            let d1 = vsubq_f64(vld1q_f64(x.as_ptr().add(2)), vld1q_f64(y.as_ptr().add(2)));
-            low = vaddq_f64(low, vmulq_f64(d0, d0));
-            high = vaddq_f64(high, vmulq_f64(d1, d1));
+        let mut totals = [vdupq_n_f64(0.0); REGISTERS];
+        for (x, y) in a.chunks_exact(2 * REGISTERS).zip(b.chunks_exact(2 * REGISTERS)) {
+            for (r, total) in totals.iter_mut().enumerate() {
+                let delta = vsubq_f64(vld1q_f64(x.as_ptr().add(2 * r)), vld1q_f64(y.as_ptr().add(2 * r)));
+                *total = vaddq_f64(*total, vmulq_f64(delta, delta));
+            }
         }
-        vaddvq_f64(low) + vaddvq_f64(high)
+        let mut half = REGISTERS / 2;
+        while half > 1 {
+            for r in 0..half {
+                totals[r] = vaddq_f64(totals[r], totals[r + half]);
+            }
+            half /= 2;
+        }
+        vaddvq_f64(totals[0]) + vaddvq_f64(totals[1])
     }
 }
 
@@ -78,6 +86,10 @@ const SCALAR: u8 = 0;
 const UNROLLED: u8 = 1;
 #[cfg(target_arch = "aarch64")]
 const SIMD: u8 = 2;
+#[cfg(target_arch = "aarch64")]
+const SIMD8: u8 = 3;
+#[cfg(target_arch = "aarch64")]
+const SIMD16: u8 = 4;
 
 fn train<const MODE: u8>(p: &Problem, iterations: usize) -> (u128, Vec<f64>, Vec<i32>) {
     let mut centers = p.initial.clone();
@@ -91,7 +103,11 @@ fn train<const MODE: u8>(p: &Problem, iterations: usize) -> (u128, Vec<f64>, Vec
             for (j, center) in centers.chunks_exact(p.d).enumerate() {
                 let distance = match MODE {
                     #[cfg(target_arch = "aarch64")]
-                    SIMD => simd_distance(point, center),
+                    SIMD => simd_distance::<2>(point, center),
+                    #[cfg(target_arch = "aarch64")]
+                    SIMD8 => simd_distance::<4>(point, center),
+                    #[cfg(target_arch = "aarch64")]
+                    SIMD16 => simd_distance::<8>(point, center),
                     UNROLLED => unrolled_distance(point, center),
                     _ => scalar_distance(point, center),
                 };
@@ -126,7 +142,7 @@ fn run<const MODE: u8>(p: &Problem, iterations: usize, warmup: usize) -> (u128, 
 fn main() -> Result<(), Box<dyn Error>> {
     let args: Vec<String> = env::args().collect();
     if args.len() != 6 {
-        eprintln!("usage: kmeans-rust fixture state iterations warmup scalar|unroll|simd");
+        eprintln!("usage: kmeans-rust fixture state iterations warmup scalar|unroll|simd|simd8|simd16");
         process::exit(1);
     }
     let p = load(&args[1])?;
@@ -139,7 +155,11 @@ fn main() -> Result<(), Box<dyn Error>> {
         "unroll" => run::<UNROLLED>(&p, iterations, warmup),
         #[cfg(target_arch = "aarch64")]
         "simd" => run::<SIMD>(&p, iterations, warmup),
-        _ => return Err("unknown distance mode".into()),
+        #[cfg(target_arch = "aarch64")]
+        "simd8" if p.d % 8 == 0 => run::<SIMD8>(&p, iterations, warmup),
+        #[cfg(target_arch = "aarch64")]
+        "simd16" if p.d % 16 == 0 => run::<SIMD16>(&p, iterations, warmup),
+        _ => return Err("unknown distance mode or unsupported feature count".into()),
     };
     let mut state = Vec::with_capacity(centers.len() * 8 + labels.len() * 4);
     state.extend(centers.iter().flat_map(|value| value.to_le_bytes()));

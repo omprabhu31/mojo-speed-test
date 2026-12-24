@@ -48,7 +48,7 @@ These tables come from [`analysis/kmeans_sizes.py`](../../analysis/kmeans_sizes.
 
 ## Limits
 
-- **This does not rank Numba above Mojo.** The Mojo and Rust SIMD kernels are fixed at four FP64 lanes, while Numba's compiler could reorder and widen its additions. A wider hand-written kernel may close the gap.
+- **This does not rank Numba above Mojo.** The Mojo and Rust SIMD kernels are fixed at four FP64 lanes, while Numba's compiler could reorder and widen its additions. A [follow-up study](../kmeans-full-simd/report.md) found that the lane count was not the cause. Most of the gap came from cluster totals that Mojo's compiler did not vectorise.
 - K-means reduces largely to matrix multiplication, which suits NumPy and OpenBLAS. Tasks with more branching may not.
 - The results cover one worker on one machine, with other desktop applications open.
 - Within each seed, all variants produced byte-identical models, except that NumPy BLAS differed within the verified tolerance at 2,048 and 32,768 points.

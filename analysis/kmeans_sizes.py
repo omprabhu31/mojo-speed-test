@@ -5,7 +5,7 @@ import statistics
 from pathlib import Path
 
 BASELINES = ("NumPy broadcast", "NumPy BLAS")
-REPLACEMENTS = ("Numba", "Numba reassociated", "Python + Mojo SIMD")
+REPLACEMENTS = ("Numba", "Numba reassociated", "Python + Mojo SIMD", "Python + Mojo full SIMD")
 
 
 def load(directory):
@@ -40,10 +40,12 @@ def render(runs):
         cells = (f"{run[name]['ms']:.4g} ({run[name]['speedup']:.1f}×)" for _, run in runs)
         lines.append(f"| {name} | {' | '.join(cells)} |")
     lines += ["", f"| Setup time in ms | {header} |", f"| --- | {rule} |"]
-    for name in BASELINES + REPLACEMENTS:
+    # Earlier studies have fewer variants.
+    replacements = [name for name in REPLACEMENTS if name in runs[0][1]]
+    for name in (*BASELINES, *replacements):
         lines.append(f"| {name} | {' | '.join(f'''{run[name]['prepare']:.1f}''' for _, run in runs)} |")
     lines += ["", f"| Iterations to break even | {header} |", f"| --- | {rule} |"]
-    for name in REPLACEMENTS:
+    for name in replacements:
         for baseline in BASELINES:
             cells = " | ".join(break_even(run[name], run[baseline]) for _, run in runs)
             lines.append(f"| {name} instead of {baseline} | {cells} |")
