@@ -1,0 +1,47 @@
+{
+  "shape": [
+    2048,
+    32,
+    24
+  ],
+  "seeds": [
+    17,
+    29,
+    41
+  ],
+  "iterations": 80,
+  "warmup": 2,
+  "trials": 10,
+  "pilot": false,
+  "hardware": "macOS-27.3.1-arm64-arm-64bit-Mach-O",
+  "cpu": "Apple M5",
+  "python": "3.13.18 | packaged by conda-forge | (main, Nov 27 2026, 04:01:09) [Clang 22.1.8 ]",
+  "numpy": "2.4.6",
+  "go": "go version go1.26.7 darwin/arm64",
+  "mojo": "Mojo 1.3.0 (421b1046)",
+  "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "rust_flags": [
+    "-C",
+    "opt-level=3",
+    "-C",
+    "codegen-units=1",
+    "-C",
+    "target-cpu=native"
+  ],
+  "numba": "0.68.1 2.4.6 3.13.18 | packaged by conda-forge | (main, Nov 27 2026, 04:01:09) [Clang 22.1.8 ]",
+  "order_seed": 81,
+  "command": "./scripts/study-env run --locked -e cpu python experiments/kmeans/benchmark.py study --points 2048 --iterations 80 ",
+  "minimum_block_ns": 10000000,
+  "lock_sha256": "78b68c32d7b30ccd2545290a50969dde4f47aea042d983aaed8486ef520d8bc6",
+  "sources": {
+    "README.md": "bec95bcaabaa68af1402f12ec2f7b368de4e99b144a4f1a59a93d7f22c757e1c",
+    "accelerated_driver.py": "c6c1078327f6c4006c3a1d6272e702426f8b6e64b901e08baa7ca6426e47faee",
+    "benchmark.py": "2114463a85d2137c75a3f4fd76afd7454a104e14d73d16009027420d316c8c12",
+    "go_driver.go": "5a2d216dd1c5eca9f6478107c365091cccbda19aa692d129d2e5f2d1d2d037cf",
+    "kmeans_step.mojo": "7cce35f3f4dc57e63bbd7a14a0122179174704443ce8e7e39e3ec135ee16ea15",
+    "mojo_driver.mojo": "147cfd37cdb192e4a95867aa9c8b84e3e38f59933f6ec6732657be1be73bf406",
+    "python_driver.py": "28cb5341d011d916df6f133335f36615af6621b9c646a07e1c209e6112c7a413",
+    "rust_driver.rs": "3babe81ee3b9d0e9d2be5a3567ec495b680ed122f85d03f838a55cad6f8dfbb6",
+    "test_kmeans_step.py": "376f29d129a65e7a6535276edbca7dae38c1a268abadb0c53daf0a2ad6895dc6"
+  }
+}

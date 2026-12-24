@@ -2,7 +2,7 @@
 
 **Hypothesis:** on this workload, compiled Go, Mojo and Rust execute the training loops substantially faster than CPython. Mojo's explicit SIMD distance calculation may improve on Go's manually unrolled distance calculation.
 
-Train 24 centroids on a fixed 2,048 × 32 FP64 fixture. The generator draws points from overlapping synthetic groups and selects starting centroids from the points. Each Lloyd iteration computes every point-to-centroid squared Euclidean distance, assigns each point to its nearest centroid, accumulates cluster sums and updates the centroids. Keep the lower centroid index on equal distances and retain the previous centroid for an empty cluster. Run a fixed number of updates, with the same initial centroids and point order for all drivers.
+Train 24 centroids on a fixed 2,048 × 32 FP64 fixture by default. The generator draws points from overlapping synthetic groups and selects starting centroids from the points. Each Lloyd iteration computes every point-to-centroid squared Euclidean distance, assigns each point to its nearest centroid, accumulates cluster sums and updates the centroids. Keep the lower centroid index on equal distances and retain the previous centroid for an empty cluster. Run a fixed number of updates, with the same initial centroids and point order for all drivers.
 
 | Configuration | Distance loop |
 | --- | --- |
@@ -15,9 +15,37 @@ Train 24 centroids on a fixed 2,048 × 32 FP64 fixture. The generator draws poin
 | Mojo SIMD | Four FP64 lanes with a horizontal reduction |
 | Rust SIMD | Four FP64 lanes in two NEON registers, using `std::arch` intrinsics (arm64 only) |
 
-No driver delegates the timed work to a numerical library. Point and centroid layouts are row-major in the fixture. The Go, Mojo and Rust scalar configurations use matched increasing-dimension reductions. The four-lane variants have matching reduction order. "Scalar" and "unrolled" describe the source code, not the instructions: compilers may vectorise either. Mojo and Rust both target the host CPU, and no driver uses fused multiply-add. All configurations perform a single-worker assignment and update. Compiler SIMD decisions and differences in implementation do not establish an inherent language ranking.
+No driver in this table delegates the timed work to a numerical library. Point and centroid layouts are row-major in the fixture. The Go, Mojo and Rust scalar configurations use matched increasing-dimension reductions. The four-lane variants have matching reduction order. "Scalar" and "unrolled" describe the source code, not the instructions: compilers may vectorise either. Mojo and Rust both target the host CPU, and no driver uses fused multiply-add. All configurations perform a single-worker assignment and update. Compiler SIMD decisions and differences in implementation do not establish an inherent language ranking.
 
 The independent NumPy reference verifies assignments, centroids and the training objective. Every measured process exports its final model after the timed region. Verify that model against the reference. Randomise variant order within each trial block and use ten fresh-process blocks per seed. Use seeds 17, 29 and 41. Pilot the fixed iteration count and require at least 10 ms per qualifying timing block. Report the scalar and tuned variants as distinct rows against the same Python baseline. Shared OpenBLAS and Metal experiments in the main study provide context for applications that delegate numerical work.
+
+## When is it worth leaving Python?
+
+These configurations keep one Python program and replace only the assignment step, which labels the points and accumulates the cluster sums. They share the training loop, NumPy arrays and centroid update in `accelerated_driver.py`.
+
+| Configuration | Assignment step |
+| --- | --- |
+| NumPy broadcast | Direct translation of the distance formula with array broadcasting |
+| NumPy BLAS | Expanded square, so that OpenBLAS matrix multiplication computes the scores and cluster sums |
+| Numba | The plain Python loops with `numba.njit` and strict arithmetic |
+| Numba reassociated | The same loops, allowing reordered additions (`reassoc`, `nsz`) but not fused multiply-add |
+| Python + Mojo SIMD | The native Mojo SIMD kernel, compiled ahead of time as a Python extension and called once per iteration |
+
+All use one worker, with OpenBLAS and Numba limited to one thread. NumPy BLAS and Numba reassociated change the order of floating-point operations, and OpenBLAS chooses its own instructions, so they must match the reference within the same tolerances but need not be byte-identical. NumPy BLAS was chosen as the faster of the formulations tried before the study. The broadcast version shows the cost of the direct approach.
+
+Run three dataset sizes with the same number of point visits per timed block: 128 points for 1,280 iterations, 2,048 for 80 and 32,768 for 5. Small datasets expose the cost of crossing from Python into compiled code, and large ones expose memory behaviour. Compare variants within a size.
+
+Two one-off costs are recorded outside the timed block. `prepare_ns` covers importing Numba or the Mojo extension and one untimed iteration, which includes Numba's compilation without its on-disk cache. `process_ns` is the whole process, including warm-up. Mojo, Go and Rust compile before the trials, so their compilation is in neither figure.
+
+The size report turns setup time into a break-even point: the extra `prepare_ns` of the replacement over the NumPy baseline, divided by the time it saves per iteration, using medians of the per-seed medians. It is "never" when the replacement is not faster, and zero when the replacement is already ahead after setup, which includes one iteration of each. Warm-up iterations and the import of NumPy itself are left out because both sides pay for them.
+
+The Mojo extension reads and writes raw memory, so it checks the shape, dtype, contiguity, alignment and writability of every array on every call. That cost is inside the timed block. After a pilot or study has built the extension, test it with:
+
+```sh
+./scripts/study-env run --locked -e cpu env PYTHONPATH=build/kmeans python experiments/kmeans/test_kmeans_step.py
+```
+
+Numba has its own locked `numba` environment with the same Python and NumPy versions as `cpu`.
 
 ## Rust and automatic vectorisation
 
@@ -32,8 +60,17 @@ Run from the repository root in the locked CPU environment. The 32-iteration pil
 ```sh
 ./scripts/study-env install --locked -e cpu
 ./scripts/study-env install --locked -e rust
+./scripts/study-env install --locked -e numba
 ./scripts/study-env run --locked -e cpu python experiments/kmeans/benchmark.py pilot --iterations 80 --seeds 17
 ./scripts/study-env run --locked -e cpu python experiments/kmeans/benchmark.py study --iterations 80
+./scripts/study-env run --locked -e cpu python experiments/kmeans/benchmark.py study --points 128 --iterations 1280
+./scripts/study-env run --locked -e cpu python experiments/kmeans/benchmark.py study --points 32768 --iterations 5
+```
+
+Compare the three sizes, with setup times and break-even points, by passing the printed run directories to the size report:
+
+```sh
+./scripts/study-env run --locked -e cpu python analysis/kmeans_sizes.py RUN_128 RUN_2048 RUN_32768
 ```
 
 To repeat the automatic vectorisation check after a pilot or study, build the Rust driver with loop vectorisation off and time both binaries on a fixture from that run. Set `RUN` to the printed run directory. These single blocks are diagnostic and stay out of the reported results.

@@ -11,15 +11,17 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from time import perf_counter_ns
 
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-SHAPE = (2048, 32, 24)
+DIMENSIONS, CLUSTERS = 32, 24
 MINIMUM_BLOCK_NS = 10_000_000
 # rustc lives in a separate environment because its libLLVM conflicts with Mojo's.
 RUSTC = ROOT / ".pixi" / "envs" / "rust" / "bin" / "rustc"
+NUMBA_PYTHON = ROOT / ".pixi" / "envs" / "numba" / "bin" / "python"
 RUST_FLAGS = ("-C", "opt-level=3", "-C", "codegen-units=1", "-C", "target-cpu=native")
 VARIANTS = (
     ("Python scalar", "python", "scalar"),
@@ -30,6 +32,11 @@ VARIANTS = (
     ("Rust unrolled", "rust", "unroll"),
     ("Mojo SIMD", "mojo", "simd"),
     ("Rust SIMD", "rust", "simd"),
+    ("NumPy broadcast", "accelerated", "numpy"),
+    ("NumPy BLAS", "accelerated", "numpy-blas"),
+    ("Numba", "numba", "numba"),
+    ("Numba reassociated", "numba", "numba-reassoc"),
+    ("Python + Mojo SIMD", "accelerated", "mojo"),
 )
 
 
@@ -38,8 +45,8 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def fixtures(path, seed):
-    n, d, k = SHAPE
+def fixtures(path, seed, shape):
+    n, d, k = shape
     rng = np.random.default_rng(seed)
     latent = rng.normal(0, 1, (k, d))
     points = (latent[rng.integers(k, size=n)] + rng.normal(0, 1, (n, d))).astype("<f8")
@@ -66,21 +73,25 @@ def reference(points, initial, iterations):
             if len(group):
                 centers[j] = group.mean(axis=0)
         current = objective(points, centers, labels)
-        if current > previous + 1e-10:
+        # Allow for rounding, which grows with the size of the objective.
+        if current > previous + max(1e-10, 1e-12 * current):
             raise ValueError("reference clustering objective increased")
         previous = current
     return centers, labels, previous
 
 
 def build():
-    if not RUSTC.exists():
-        raise SystemExit("Rust is missing. Run ./scripts/study-env install --locked -e rust")
+    for name, path in (("rust", RUSTC), ("numba", NUMBA_PYTHON)):
+        if not path.exists():
+            raise SystemExit(f"Run ./scripts/study-env install --locked -e {name} first")
     binaries = ROOT / "build" / "kmeans"
     binaries.mkdir(parents=True, exist_ok=True)
     subprocess.run(["go", "build", "-trimpath", "-o", str(binaries / "go"), str(HERE / "go_driver.go")],
                    check=True)
     subprocess.run(["mojo", "build", "-O3", "--fp-mode", "contract=off", str(HERE / "mojo_driver.mojo"),
                     "-o", str(binaries / "mojo")], check=True)
+    subprocess.run(["mojo", "build", "-O3", "--fp-mode", "contract=off", "--emit", "shared-lib",
+                    str(HERE / "kmeans_step.mojo"), "-o", str(binaries / "kmeans_step.so")], check=True)
     # Mojo targets the host CPU by default, so Rust does too. rustc never contracts FP operations.
     subprocess.run([str(RUSTC), "--edition", "2024", *RUST_FLAGS, "-C", f"linker={os.environ['CC']}",
                     str(HERE / "rust_driver.rs"), "-o", str(binaries / "rust")], check=True)
@@ -89,15 +100,20 @@ def build():
 
 def trial(variant, binaries, fixture, state, points, expected, iterations, warmup):
     name, language, mode = variant
-    command = [sys.executable, "-S", str(HERE / "python_driver.py")] if language == "python" else [
-        str(binaries / language)]
+    accelerated = str(HERE / "accelerated_driver.py")
+    command = {"python": [sys.executable, "-S", str(HERE / "python_driver.py")],
+               "accelerated": [sys.executable, accelerated],
+               "numba": [str(NUMBA_PYTHON), accelerated]}.get(language, [str(binaries / language)])
+    single = dict.fromkeys(("GOMAXPROCS", "OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMBA_NUM_THREADS"), "1")
+    launched = perf_counter_ns()
     result = subprocess.run(command + [str(fixture), str(state), str(iterations), str(warmup), mode],
                             check=True, capture_output=True, text=True, timeout=90,
-                            env={**os.environ, "GOMAXPROCS": "1"})
-    elapsed = json.loads(result.stdout)["elapsed_ns"]
+                            env={**os.environ, **single, "PYTHONPATH": str(binaries)})
+    timing = {"process_ns": perf_counter_ns() - launched, **json.loads(result.stdout)}
+    elapsed = timing["elapsed_ns"]
     if elapsed <= 0:
         raise ValueError(f"{name}: invalid duration")
-    n, d, k = SHAPE
+    (n, d), k = points.shape, CLUSTERS
     with state.open("rb") as stream:
         centers = np.fromfile(stream, "<f8", k * d).reshape(k, d)
         labels = np.fromfile(stream, "<i4", n)
@@ -109,7 +125,7 @@ def trial(variant, binaries, fixture, state, points, expected, iterations, warmu
     final = objective(points, centers, labels)
     np.testing.assert_allclose(final, expected[2], rtol=1e-12, atol=1e-10,
                                err_msg=f"{name}: objective")
-    return elapsed, final
+    return timing, final
 
 
 def report(directory):
@@ -129,6 +145,10 @@ def report(directory):
             fastest = min(values) / 1e6
             row = {"seed": seed, "variant": name, "median_ms_per_iteration": median_ms,
                    "minimum_block_ms": fastest, "trials": len(times)}
+            prepare = [row["prepare_ns"] for row in records
+                       if row["seed"] == seed and row["variant"] == name and "prepare_ns" in row]
+            if prepare:
+                row["median_prepare_ms"] = statistics.median(prepare) / 1e6
             paired = [baseline[key] / elapsed for key, elapsed in times.items() if key in baseline
                       and min(baseline[key], elapsed) >= MINIMUM_BLOCK_NS]
             if not metadata["pilot"] and len(paired) == metadata["trials"] >= 10:
@@ -151,6 +171,7 @@ def report(directory):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("task", choices=("pilot", "study", "report"))
+    parser.add_argument("--points", type=int, default=2048)
     parser.add_argument("--iterations", type=int, default=32)
     parser.add_argument("--warmup", type=int, default=2)
     parser.add_argument("--seeds", type=int, nargs="+", default=[17, 29, 41])
@@ -159,14 +180,15 @@ def main():
     if args.task == "report":
         report(args.output)
         return
-    if args.iterations < 1 or args.warmup < 0 or len(set(args.seeds)) != len(args.seeds):
-        parser.error("expected a positive iteration count, nonnegative warm-up and unique seeds")
+    if args.points < CLUSTERS or args.iterations < 1 or args.warmup < 0 or len(set(args.seeds)) != len(args.seeds):
+        parser.error("expected at least one point per cluster, a positive iteration count, nonnegative warm-up and unique seeds")
     trials = 1 if args.task == "pilot" else 10
     binaries = build()
     now = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
     directory = args.output / f"kmeans-{now}"
     directory.mkdir(parents=True)
-    metadata = dict(shape=SHAPE, seeds=args.seeds, iterations=args.iterations, warmup=args.warmup,
+    shape = (args.points, DIMENSIONS, CLUSTERS)
+    metadata = dict(shape=shape, seeds=args.seeds, iterations=args.iterations, warmup=args.warmup,
                     trials=trials, pilot=args.task == "pilot", hardware=platform.platform(),
                     cpu=subprocess.check_output(["sysctl", "-n", "machdep.cpu.brand_string"], text=True).strip()
                     if sys.platform == "darwin" else platform.machine(),
@@ -175,6 +197,9 @@ def main():
                     mojo=subprocess.check_output(["mojo", "--version"], text=True).strip(),
                     rust=subprocess.check_output([str(RUSTC), "--version"], text=True).strip(),
                     rust_flags=RUST_FLAGS,
+                    numba=subprocess.check_output([str(NUMBA_PYTHON), "-c", "import numba, numpy, sys; print("
+                                                   "numba.__version__, numpy.__version__, sys.version)"],
+                                                  text=True).strip(),
                     order_seed=81, command=os.environ.get("STUDY_INVOCATION"), minimum_block_ns=MINIMUM_BLOCK_NS,
                     lock_sha256=digest(ROOT / "pixi.lock"),
                     sources={path.name: digest(path) for path in sorted(HERE.iterdir()) if path.is_file()})
@@ -183,7 +208,7 @@ def main():
     with (directory / "trials.jsonl").open("w") as raw:
         for seed in args.seeds:
             fixture = directory / f"fixture-{seed}.bin"
-            points, initial = fixtures(fixture, seed)
+            points, initial = fixtures(fixture, seed, shape)
             expected = reference(points, initial, args.iterations)
             fixture_hash = digest(fixture)
             for number in range(trials):
@@ -196,13 +221,13 @@ def main():
                     record = dict(seed=seed, trial=number, position=position, variant=variant[0],
                                   fixture_sha256=fixture_hash)
                     try:
-                        elapsed, final = trial(variant, binaries, fixture, state, points, expected,
-                                               args.iterations, args.warmup)
+                        timing, final = trial(variant, binaries, fixture, state, points, expected,
+                                              args.iterations, args.warmup)
                     except (AssertionError, OSError, ValueError, subprocess.SubprocessError) as error:
                         record["error"] = str(error)
                         raw.write(json.dumps(record, allow_nan=False) + "\n")
                         raise
-                    record.update(elapsed_ns=elapsed, objective=final, model_sha256=digest(state))
+                    record.update(**timing, objective=final, model_sha256=digest(state))
                     raw.write(json.dumps(record, allow_nan=False) + "\n")
                     raw.flush()
                     state.unlink()

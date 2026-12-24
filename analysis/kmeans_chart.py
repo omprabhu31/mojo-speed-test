@@ -23,7 +23,7 @@ def render(summary, metadata):
     markers = []
     for variant, median in values:
         position = 100 * (math.log10(median) - low) / (high - low)
-        color = ("1,steelblue" if variant.startswith("Python") else
+        color = ("1,steelblue" if variant.startswith(("Python", "NumPy", "Numba")) else
                  "2,seagreen" if variant.startswith("Go") else
                  "4,slateblue" if variant.startswith("Rust") else "3,chocolate")
         theme, fallback = color.split(",")

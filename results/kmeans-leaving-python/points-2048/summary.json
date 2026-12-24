@@ -1,0 +1,580 @@
+{
+  "per_seed": [
+    {
+      "seed": 17,
+      "variant": "Python scalar",
+      "median_ms_per_iteration": 42.0873559875,
+      "minimum_block_ms": 3323.013834,
+      "trials": 10,
+      "speedup": 1.0,
+      "interval_95": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "seed": 17,
+      "variant": "Go scalar",
+      "median_ms_per_iteration": 0.75037655625,
+      "minimum_block_ms": 58.195167,
+      "trials": 10,
+      "speedup": 56.28091273978029,
+      "interval_95": [
+        54.75282043091451,
+        57.28605078150218
+      ]
+    },
+    {
+      "seed": 17,
+      "variant": "Mojo scalar",
+      "median_ms_per_iteration": 0.5054375,
+      "minimum_block_ms": 38.902,
+      "trials": 10,
+      "speedup": 84.34074719674231,
+      "interval_95": [
+        79.44805356090322,
+        85.85537744420304
+      ]
+    },
+    {
+      "seed": 17,
+      "variant": "Rust scalar",
+      "median_ms_per_iteration": 0.30237551874999996,
+      "minimum_block_ms": 23.293125,
+      "trials": 10,
+      "speedup": 139.46085341052802,
+      "interval_95": [
+        133.03832437645826,
+        143.59788564222276
+      ]
+    },
+    {
+      "seed": 17,
+      "variant": "Go unrolled",
+      "median_ms_per_iteration": 0.63539818125,
+      "minimum_block_ms": 48.924958,
+      "trials": 10,
+      "speedup": 66.59714109334838,
+      "interval_95": [
+        64.0056846685731,
+        67.54691158711925
+      ]
+    },
+    {
+      "seed": 17,
+      "variant": "Rust unrolled",
+      "median_ms_per_iteration": 0.337311975,
+      "minimum_block_ms": 25.905541,
+      "trials": 10,
+      "speedup": 125.24873291090049,
+      "interval_95": [
+        123.54364071954737,
+        128.52228054830576
+      ]
+    },
+    {
+      "seed": 17,
+      "variant": "Mojo SIMD",
+      "median_ms_per_iteration": 0.2173375,
+      "minimum_block_ms": 16.298,
+      "trials": 10,
+      "speedup": 194.54031594893235,
+      "interval_95": [
+        182.50833344855664,
+        201.78183698929817
+      ]
+    },
+    {
+      "seed": 17,
+      "variant": "Rust SIMD",
+      "median_ms_per_iteration": 0.19309140625,
+      "minimum_block_ms": 14.734625,
+      "trials": 10,
+      "speedup": 220.3372182634498,
+      "interval_95": [
+        211.9145769856363,
+        223.34127679147272
+      ]
+    },
+    {
+      "seed": 17,
+      "variant": "NumPy broadcast",
+      "median_ms_per_iteration": 2.36041015625,
+      "minimum_block_ms": 185.787208,
+      "trials": 10,
+      "median_prepare_ms": 3.5209995,
+      "speedup": 17.851520571402666,
+      "interval_95": [
+        17.11945446483645,
+        18.001531558212374
+      ]
+    },
+    {
+      "seed": 17,
+      "variant": "NumPy BLAS",
+      "median_ms_per_iteration": 0.23594713750000001,
+      "minimum_block_ms": 18.153375,
+      "trials": 10,
+      "median_prepare_ms": 0.4053545,
+      "speedup": 179.20712509404163,
+      "interval_95": [
+        173.36961079481478,
+        184.09544604557973
+      ]
+    },
+    {
+      "seed": 17,
+      "variant": "Numba",
+      "median_ms_per_iteration": 0.30456979375,
+      "minimum_block_ms": 23.834375,
+      "trials": 10,
+      "median_prepare_ms": 181.512354,
+      "speedup": 138.0003165031148,
+      "interval_95": [
+        134.4858907858158,
+        140.4732958059965
+      ]
+    },
+    {
+      "seed": 17,
+      "variant": "Numba reassociated",
+      "median_ms_per_iteration": 0.1942742125,
+      "minimum_block_ms": 14.960541,
+      "trials": 10,
+      "median_prepare_ms": 181.399312,
+      "speedup": 217.8369763733245,
+      "interval_95": [
+        194.90587216870424,
+        220.8301801130545
+      ]
+    },
+    {
+      "seed": 17,
+      "variant": "Python + Mojo SIMD",
+      "median_ms_per_iteration": 0.2237351625,
+      "minimum_block_ms": 16.9785,
+      "trials": 10,
+      "median_prepare_ms": 27.0136665,
+      "speedup": 188.73321913241938,
+      "interval_95": [
+        176.07503590527287,
+        194.71967445396544
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "Python scalar",
+      "median_ms_per_iteration": 38.513216924999995,
+      "minimum_block_ms": 3003.908458,
+      "trials": 10,
+      "speedup": 1.0,
+      "interval_95": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "Go scalar",
+      "median_ms_per_iteration": 0.64270051875,
+      "minimum_block_ms": 51.092,
+      "trials": 10,
+      "speedup": 59.2692888549428,
+      "interval_95": [
+        58.83878583552076,
+        61.666644641039696
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "Mojo scalar",
+      "median_ms_per_iteration": 0.45145625,
+      "minimum_block_ms": 35.976,
+      "trials": 10,
+      "speedup": 84.50053779256947,
+      "interval_95": [
+        84.21578681762817,
+        87.51381056607966
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "Rust scalar",
+      "median_ms_per_iteration": 0.272379425,
+      "minimum_block_ms": 21.630625,
+      "trials": 10,
+      "speedup": 140.59522925741862,
+      "interval_95": [
+        137.74644497938732,
+        144.40811825812398
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "Go unrolled",
+      "median_ms_per_iteration": 0.563441925,
+      "minimum_block_ms": 44.196333,
+      "trials": 10,
+      "speedup": 68.70971437028902,
+      "interval_95": [
+        67.33038106167288,
+        69.5224279900275
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "Rust unrolled",
+      "median_ms_per_iteration": 0.3074640625,
+      "minimum_block_ms": 24.041333,
+      "trials": 10,
+      "speedup": 126.25396529648683,
+      "interval_95": [
+        121.47494889020315,
+        130.49346563955842
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "Mojo SIMD",
+      "median_ms_per_iteration": 0.20183125,
+      "minimum_block_ms": 14.978,
+      "trials": 10,
+      "speedup": 200.57658652203236,
+      "interval_95": [
+        188.24828238976266,
+        203.5040155480387
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "Rust SIMD",
+      "median_ms_per_iteration": 0.17768724375,
+      "minimum_block_ms": 13.382458,
+      "trials": 10,
+      "speedup": 223.91156855208908,
+      "interval_95": [
+        217.29924702298743,
+        227.09155133731036
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "NumPy broadcast",
+      "median_ms_per_iteration": 1.83531068125,
+      "minimum_block_ms": 145.804292,
+      "trials": 10,
+      "median_prepare_ms": 2.952458,
+      "speedup": 20.75247063202732,
+      "interval_95": [
+        18.15438470911834,
+        21.16853133410869
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "NumPy BLAS",
+      "median_ms_per_iteration": 0.21029921875,
+      "minimum_block_ms": 16.686042,
+      "trials": 10,
+      "median_prepare_ms": 0.3510415,
+      "speedup": 181.74332632544008,
+      "interval_95": [
+        178.64998690207344,
+        188.30600769430413
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "Numba",
+      "median_ms_per_iteration": 0.28222265625,
+      "minimum_block_ms": 21.993625,
+      "trials": 10,
+      "median_prepare_ms": 156.880688,
+      "speedup": 138.1988898653151,
+      "interval_95": [
+        134.7931781588695,
+        142.19038423451633
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "Numba reassociated",
+      "median_ms_per_iteration": 0.1737489625,
+      "minimum_block_ms": 13.846417,
+      "trials": 10,
+      "median_prepare_ms": 153.7760415,
+      "speedup": 218.8280425577957,
+      "interval_95": [
+        211.94117939094627,
+        221.79564513260033
+      ]
+    },
+    {
+      "seed": 29,
+      "variant": "Python + Mojo SIMD",
+      "median_ms_per_iteration": 0.2035638,
+      "minimum_block_ms": 15.695083,
+      "trials": 10,
+      "median_prepare_ms": 22.9857085,
+      "speedup": 192.4724668656719,
+      "interval_95": [
+        186.37944025422107,
+        196.97404282523448
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "Python scalar",
+      "median_ms_per_iteration": 36.42505364375,
+      "minimum_block_ms": 2835.13625,
+      "trials": 10,
+      "speedup": 1.0,
+      "interval_95": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "Go scalar",
+      "median_ms_per_iteration": 0.6264833375000001,
+      "minimum_block_ms": 50.056583,
+      "trials": 10,
+      "speedup": 58.12124705658769,
+      "interval_95": [
+        57.052810619718166,
+        59.50224356967489
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "Mojo scalar",
+      "median_ms_per_iteration": 0.45099375,
+      "minimum_block_ms": 35.89,
+      "trials": 10,
+      "speedup": 80.53534945413324,
+      "interval_95": [
+        79.1328120675339,
+        82.24128834328019
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "Rust scalar",
+      "median_ms_per_iteration": 0.27044869374999997,
+      "minimum_block_ms": 21.570667,
+      "trials": 10,
+      "speedup": 134.7975739582073,
+      "interval_95": [
+        132.10181567030986,
+        138.06675542600738
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "Go unrolled",
+      "median_ms_per_iteration": 0.547944275,
+      "minimum_block_ms": 43.754084,
+      "trials": 10,
+      "speedup": 66.01525048938547,
+      "interval_95": [
+        64.86737807149613,
+        67.51411957293023
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "Rust unrolled",
+      "median_ms_per_iteration": 0.30125364374999997,
+      "minimum_block_ms": 24.065792,
+      "trials": 10,
+      "speedup": 120.80030402622944,
+      "interval_95": [
+        118.64687949168729,
+        123.13862056765667
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "Mojo SIMD",
+      "median_ms_per_iteration": 0.1878875,
+      "minimum_block_ms": 14.963,
+      "trials": 10,
+      "speedup": 193.4022242487991,
+      "interval_95": [
+        189.03428790505401,
+        197.54824954888724
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "Rust SIMD",
+      "median_ms_per_iteration": 0.1677541625,
+      "minimum_block_ms": 13.315541,
+      "trials": 10,
+      "speedup": 215.8680566898861,
+      "interval_95": [
+        212.44055631991603,
+        222.76033846014144
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "NumPy broadcast",
+      "median_ms_per_iteration": 1.8355278625,
+      "minimum_block_ms": 145.034833,
+      "trials": 10,
+      "median_prepare_ms": 2.884375,
+      "speedup": 19.907054684623212,
+      "interval_95": [
+        19.03280771108324,
+        20.24209574645929
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "NumPy BLAS",
+      "median_ms_per_iteration": 0.20950625,
+      "minimum_block_ms": 16.601917,
+      "trials": 10,
+      "median_prepare_ms": 0.336375,
+      "speedup": 173.55814787297305,
+      "interval_95": [
+        170.25316199411637,
+        177.43515320730887
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "Numba",
+      "median_ms_per_iteration": 0.275731775,
+      "minimum_block_ms": 21.944709,
+      "trials": 10,
+      "median_prepare_ms": 151.4172915,
+      "speedup": 132.11048722473723,
+      "interval_95": [
+        129.00478285391992,
+        135.56930766153744
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "Numba reassociated",
+      "median_ms_per_iteration": 0.17288985,
+      "minimum_block_ms": 13.796916,
+      "trials": 10,
+      "median_prepare_ms": 152.956063,
+      "speedup": 210.1308986122291,
+      "interval_95": [
+        205.80290084106142,
+        214.62176184569137
+      ]
+    },
+    {
+      "seed": 41,
+      "variant": "Python + Mojo SIMD",
+      "median_ms_per_iteration": 0.19662265625,
+      "minimum_block_ms": 15.627334,
+      "trials": 10,
+      "median_prepare_ms": 22.486958,
+      "speedup": 184.9518980943143,
+      "interval_95": [
+        181.9088159209602,
+        189.54315590396715
+      ]
+    }
+  ],
+  "across_seeds": {
+    "Python scalar": {
+      "speedup": 1.0,
+      "range": [
+        1.0,
+        1.0
+      ]
+    },
+    "Go scalar": {
+      "speedup": 58.12124705658769,
+      "range": [
+        56.28091273978029,
+        59.2692888549428
+      ]
+    },
+    "Mojo scalar": {
+      "speedup": 84.34074719674231,
+      "range": [
+        80.53534945413324,
+        84.50053779256947
+      ]
+    },
+    "Rust scalar": {
+      "speedup": 139.46085341052802,
+      "range": [
+        134.7975739582073,
+        140.59522925741862
+      ]
+    },
+    "Go unrolled": {
+      "speedup": 66.59714109334838,
+      "range": [
+        66.01525048938547,
+        68.70971437028902
+      ]
+    },
+    "Rust unrolled": {
+      "speedup": 125.24873291090049,
+      "range": [
+        120.80030402622944,
+        126.25396529648683
+      ]
+    },
+    "Mojo SIMD": {
+      "speedup": 194.54031594893235,
+      "range": [
+        193.4022242487991,
+        200.57658652203236
+      ]
+    },
+    "Rust SIMD": {
+      "speedup": 220.3372182634498,
+      "range": [
+        215.8680566898861,
+        223.91156855208908
+      ]
+    },
+    "NumPy broadcast": {
+      "speedup": 19.907054684623212,
+      "range": [
+        17.851520571402666,
+        20.75247063202732
+      ]
+    },
+    "NumPy BLAS": {
+      "speedup": 179.20712509404163,
+      "range": [
+        173.55814787297305,
+        181.74332632544008
+      ]
+    },
+    "Numba": {
+      "speedup": 138.0003165031148,
+      "range": [
+        132.11048722473723,
+        138.1988898653151
+      ]
+    },
+    "Numba reassociated": {
+      "speedup": 217.8369763733245,
+      "range": [
+        210.1308986122291,
+        218.8280425577957
+      ]
+    },
+    "Python + Mojo SIMD": {
+      "speedup": 188.73321913241938,
+      "range": [
+        184.9518980943143,
+        192.4724668656719
+      ]
+    }
+  }
+}
